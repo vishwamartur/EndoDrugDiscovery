@@ -13,7 +13,7 @@ Default output: `results/tcf21_limk2_patient_scores.csv`
 The script calculates exploratory Scanpy gene-set scores for:
 - `fib_TCF21_state`: TCF21, NEXN, IFI44L, WNT2B, SPRR2F.
 - `TCF21_LIMK2_axis`: TCF21, LIMK2, CFL1, LIMK1, SSH1, SSH2.
-- `actin_adhesion_context`: LIMK/cofilin and actin/adhesion context genes.
+- `actin_adhesion_context`: LIMK/cofilin and actin/adhesion context genes.\n- `Core4_stromal_remodelling`: TNXB, SULF1, PHLDB2 and FN1, an independently published 2026 stromal module. See [Core4 evidence and interpretation](core4_stromal_remodelling.md).
 
 It normalizes a working copy of raw counts, then reports patient × tissue × cell-type mean scores. Repeated libraries from the same patient are pooled within the grouping; cells are not treated as independent replicates. Groups below 20 cells are omitted by default and the threshold can be changed.
 
