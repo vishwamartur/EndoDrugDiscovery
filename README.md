@@ -37,7 +37,7 @@ The endometrioma-versus-unaffected-ovary comparison is exploratory and underpowe
 
 ## Candidate biology
 
-New 2026 literature adds a TCF21-associated fibrotic stromal state (TCF21, NEXN, IFI44L, WNT2B, SPRR2F) as a high-priority biology hypothesis; see [the TCF21 evidence note](docs/tcf21_stromal_hypothesis.md). The initial panel also includes USP33–LATS1–YAP/TAZ, ferritinophagy and ferroptosis defence (GPX4, SLC7A11, NCOA4, FTH1), hypoxia/glycolysis (HIF1A, SLC2A1), miR-21/CDC25A, EPHA2/EPHA4 and CSF1R. See [metadata/target_panel.csv](metadata/target_panel.csv) and [docs/literature_review.md](docs/literature_review.md).
+2026 evidence now prioritizes the TCF21–LIMK2–cofilin axis: TCF21 transcriptionally activates LIMK2-associated cytoskeletal remodelling, with cell and mouse-model evidence. A separate November 2026 study describes the fib-TCF21 state (TCF21, NEXN, IFI44L, WNT2B, SPRR2F). See [the mechanistic evidence note](docs/tcf21_limk2_axis.md) and [the stromal-state evidence note](docs/tcf21_stromal_hypothesis.md). The initial panel also includes USP33–LATS1–YAP/TAZ, ferritinophagy and ferroptosis defence (GPX4, SLC7A11, NCOA4, FTH1), hypoxia/glycolysis (HIF1A, SLC2A1), miR-21/CDC25A, EPHA2/EPHA4 and CSF1R. See [metadata/target_panel.csv](metadata/target_panel.csv) and [docs/literature_review.md](docs/literature_review.md).
 
 These are **research hypotheses**. RNA abundance does not establish protein activity, pathway flux, target dependency, drug response, or ovarian safety.
 
