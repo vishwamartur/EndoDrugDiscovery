@@ -96,7 +96,7 @@ def main():
     if obs.empty: raise SystemExit("No cells matched the curated manifest; check --sample-col and --manifest-key")
     obs = obs[obs[args.celltype_col].notna()].copy()
     obs["cell_type"] = obs[args.celltype_col].astype(str)
-    obs = obs[obs.cell_type.str.strip().ne("") & obs.cell_type.ne("nan")].copy()
+    obs = obs[obs.cell_type.str.strip().ne("") & obs.cell_type.ne("nan")].copy()\n    if obs.cell_type.str.lower().isin({"unannotated", "unknown", "uncertain"}).all():\n        raise SystemExit("All matched cells are unannotated. Complete and review ovarian cell-type annotation before pseudobulk.")
     matrix = matrix[obs["_cell_idx"].to_numpy(dtype=int)]
     counts, meta, qc = aggregate_pseudobulk(matrix, obs, genes,
         group_cols=["patient_id", "major_class", "cell_type"], min_cells=args.min_cells)
