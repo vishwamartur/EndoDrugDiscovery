@@ -19,3 +19,9 @@ NEXN,TCF21-associated stromal-state marker,Medium,Co-expression and cell-state l
 IFI44L,TCF21-associated interferon/stress marker,Low,Assess co-localization and interferon-state confounding,State marker; may reflect inflammatory context rather than causal dependency
 WNT2B,TCF21-associated stromal signaling marker,Medium,Assess WNT pathway activity and cell-state specificity,Expression alone does not establish WNT ligand dependence
 SPRR2F,TCF21-associated stromal-state marker,Low,Assess co-expression and tissue localization,State marker; functional role in endometriosis remains uncertain
+target_or_gene,mechanism,priority,what_to_test,key_caveat
+LIMK2,TCF21 downstream LIM kinase/cytoskeletal remodelling,High,Assess stromal-cell expression and association with TCF21-high state; prioritize as a downstream tractability hypothesis,Expression does not measure LIMK2 kinase activity; evidence is preclinical and not endometrioma-specific
+CFL1,Cofilin actin-remodelling effector downstream of LIMK signalling,Medium,Assess co-expression and cytoskeletal gene-program association,Phosphorylation state rather than mRNA abundance controls cofilin activity
+LIMK1,Related LIM kinase paralogue,Medium,Assess expression and potential compensation with LIMK2,Paralogue redundancy may affect selectivity and normal tissue biology
+SSH1,Cofilin phosphatase / actin-remodelling counter-regulator,Low,Use as pathway-context marker rather than presumed target,Direction of activity cannot be inferred from RNA expression
+SSH2,Cofilin phosphatase / actin-remodelling counter-regulator,Low,Use as pathway-context marker rather than presumed target,Direction of activity cannot be inferred from RNA expression
