@@ -11,8 +11,8 @@
 | Literature and pathway hypothesis review | Initial review assembled | Preclinical findings are not clinical efficacy |
 | GSE213216 sample manifest | Curated, 49 samples / 21 patients | Manifest validated; expression matrices not yet analysed |
 | Candidate target panel | 15 genes/pathway nodes | Hypothesis list, not validated targets |
-| Donor-aware analysis plan | Drafted | Requires processed count matrices and sample metadata |
-| Differential expression / pseudobulk | **Not run** | No expression matrix is bundled |
+| Donor-aware analysis plan | Implemented as reproducible workflow | Requires annotated h5ad with raw counts and cell labels |
+| Differential expression / pseudobulk | Pipeline implemented; **not run** | No expression matrix is bundled; no biological result claimed |
 | Compound screening / docking | **Not run** | No hit or drug candidate is claimed |
 | Experimental / clinical validation | Not started | Requires independent laboratory and clinical work |
 
@@ -49,9 +49,9 @@ python scripts/validate_manifest.py
 python -m unittest discover -s tests -v
 ```
 
-The checks validate manifest structure and expected group counts. They do not analyse gene expression.
+The checks validate manifest structure and expected group counts. Pseudobulk unit tests verify donor-level aggregation, minimum-cell filtering, and rejection of normalized non-integer matrices. They do not analyse biological expression data.
 
-## Data and privacy
+## Patient-level pseudobulk workflow\n\nA reproducible AnnData-to-pseudobulk and edgeR workflow is available in [docs/gse213216_pseudobulk_workflow.md](docs/gse213216_pseudobulk_workflow.md). It collapses repeated libraries within patient and tissue class, analyses cell types separately, and requires at least 3 independent patients per group. The workflow is implemented but has not been run on the study object.\n\n## Data and privacy
 
 The repository includes public dataset metadata and research notes only. Do not commit identifiable patient information, private pathology reports, medical records, credentials, API tokens, or private clinical datasets. Patient-specific reports supplied in a chat are deliberately excluded from this public research repository.
 
