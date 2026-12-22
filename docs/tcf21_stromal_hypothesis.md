@@ -32,3 +32,8 @@ The paper itself notes that its perturbation work did not directly test regulate
 ## Updated research priority
 
 TCF21-associated stromal state becomes a **high-priority biological hypothesis** alongside USP33–LATS1–YAP and the SLC1A5/GPX4 ferroptosis axis. It is not yet a high-confidence drug target. We should not collapse the three mechanisms into one pathway without data.
+
+
+## Related mechanistic evidence
+
+A separate March 2026 *Nature Communications* study provides a downstream TCF21–LIMK2–cofilin mechanism and mouse-model intervention evidence. See [TCF21–LIMK2 axis](tcf21_limk2_axis.md). The two studies support complementary biology; they do not prove that LIMK2 mediates all features of the fib-TCF21 state.
