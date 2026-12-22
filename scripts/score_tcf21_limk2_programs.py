@@ -7,7 +7,6 @@ cofilin phosphorylation, target dependency, or drug response.
 from __future__ import annotations
 import argparse
 from pathlib import Path
-import scanpy as sc
 import pandas as pd
 
 SIGNATURES = {
@@ -17,22 +16,45 @@ SIGNATURES = {
     "Core4_stromal_remodelling": ["TNXB", "SULF1", "PHLDB2", "FN1"],
 }
 
+def select_stromal_ovarian_cells(obs: pd.DataFrame, cell_type_pattern: str = r"(stromal|fibroblast)") -> pd.Series:
+    """Select reviewed stromal/fibroblast cells from endometrioma or ovary samples."""
+    import re
+    required={"major_class","cell_type"}
+    missing=required-set(obs.columns)
+    if missing:
+        raise ValueError(f"Missing required annotation columns: {sorted(missing)}")
+    tissue=obs["major_class"].astype(str).str.strip().str.lower()
+    cell=obs["cell_type"].astype(str).str.strip()
+    unreviewed=cell.str.lower().isin({"unannotated","unknown","uncertain","nan",""})
+    stromal=cell.str.contains(cell_type_pattern,case=False,regex=True,na=False)
+    ovarian=tissue.isin({"endometrioma","ovary"})
+    return ovarian & stromal & ~unreviewed
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--input",type=Path,default=Path("data/GSE213216_ovarian_qc_annotated.h5ad"))
+    p.add_argument("--input",type=Path,default=Path("data/GSE213216_ovarian_qc.h5ad"))
     p.add_argument("--output",type=Path,default=Path("results/stromal_program_patient_scores.csv"))
     p.add_argument("--min-cells",type=int,default=20)
     p.add_argument("--min-genes-per-signature",type=int,default=3)
+    p.add_argument("--cell-type-pattern",default=r"(stromal|fibroblast)",help="Regex selecting reviewed stromal/fibroblast labels")
     args=p.parse_args()
     if args.min_cells < 1: raise SystemExit("--min-cells must be positive")
+    try:
+        import scanpy as sc
+    except ImportError as exc:
+        raise SystemExit("Install with: pip install -r requirements-analysis.txt") from exc
     adata=sc.read_h5ad(args.input)
     required={"patient_id","geo_id","major_class","cell_type"}
     missing=required-set(adata.obs.columns)
     if missing: raise SystemExit(f"Missing obs columns: {sorted(missing)}")
     if "counts" not in adata.layers: raise SystemExit("Missing raw UMI counts in layers['counts']")
-    labels=adata.obs.cell_type.astype(str).str.strip().str.lower()
-    if labels.isin({"unannotated","unknown","uncertain","nan",""}).all():
-        raise SystemExit("No reviewed cell types found. Annotate ovarian cells before scoring.")
+    # Restrict to the intended ovarian comparison and reviewed stromal labels.
+    keep=select_stromal_ovarian_cells(adata.obs,args.cell_type_pattern)
+    n_before=adata.n_obs
+    if not keep.any():
+        raise SystemExit("No reviewed stromal/fibroblast cells from Endometrioma/Ovary remain. Annotate cell_type and verify major_class labels.")
+    adata=adata[keep].copy()
+    print(f"Analysis subset: {adata.n_obs:,}/{n_before:,} cells (reviewed ovarian stromal/fibroblast cells)",flush=True)
     adata.X=adata.layers["counts"].copy()
     adata.var_names=adata.var_names.astype(str)
     adata.var_names_make_unique()
@@ -66,5 +88,6 @@ def main():
     summary.to_csv(args.output,index=False)
     print(f"Wrote {args.output}: {len(summary)} patient × tissue × cell-type rows")
     print("Repeated libraries are pooled within patient/tissue/cell type; patients remain the inference unit.")
+    print("Scores are descriptive RNA summaries only; this script does not run a differential-expression test.")
 
 if __name__=="__main__": main()
