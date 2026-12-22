@@ -13,7 +13,8 @@
 - Pseudobulk workflow now refuses to run if all cells remain unannotated.
 - TCF21-associated stromal-state hypothesis added from a November 2026 study.
 - March 2026 TCF21–LIMK2–cofilin mechanistic evidence reviewed and documented, including mouse-model intervention.
-- Patient-level exploratory TCF21/LIMK2 and actin/adhesion gene-set scoring script added; requires reviewed cell annotations and downloaded expression data.
+- Patient-level exploratory TCF21/LIMK2, actin/adhesion and published Core4 stromal-remodelling gene-set scoring script added; requires reviewed cell annotations and downloaded expression data.
+- Core4 evidence from a December 2026 independent secondary analysis documented; its strongest validation is lesion-versus-eutopic, not ovarian-endometrioma-specific.
 - LIMK inhibitor landscape triaged; LIMKi 3 retained as a research probe only because reproductive-development studies raise oocyte/embryo safety concerns.
 - Filtered-matrix extraction and donor-level aggregation unit tests included.
 - GitHub Actions syntax compilation, manifest validation and unit tests passed on QC-pipeline commit `4b2b5ad8b3728f67cebbdf0c2f81a9773b4fea77`.
@@ -39,14 +40,15 @@
 ## Current leading hypotheses (not validated targets)
 
 1. TCF21–LIMK2–cofilin axis (high-priority preclinical mechanism; human therapeutic efficacy and reproductive safety unproven).
-2. USP33–LATS1–YAP/TEAD and ferritinophagy/ferroptosis regulation.
-3. SLC1A5–c-MYC–ROS/glutamine metabolism as a ferroptosis sensitivity axis.
-4. GPX4/SLC7A11 antioxidant defence.
-5. Hypoxia/glycolysis and EPHA2/EPHA4 as secondary lesion biology.
-6. CSF1R macrophage signalling as a secondary immune hypothesis.
+2. Core4 stromal-remodelling module (TNXB, SULF1, PHLDB2, FN1; computationally benchmarked, not a causal target).
+3. USP33–LATS1–YAP/TEAD and ferritinophagy/ferroptosis regulation.
+4. SLC1A5–c-MYC–ROS/glutamine metabolism as a ferroptosis sensitivity axis.
+5. GPX4/SLC7A11 antioxidant defence.
+6. Hypoxia/glycolysis and EPHA2/EPHA4 as secondary lesion biology.
+7. CSF1R macrophage signalling as a secondary immune hypothesis.
 
 ## Immediate next milestone
 
 Download only the 10 processed ovarian sample archives (six endometrioma and four unaffected-ovary libraries), combine them into sparse AnnData with raw counts preserved, audit cell yields, and annotate with an ovarian-aware marker panel. Do not nominate a drug until target direction, independent replication and reproductive safety are better supported. LIMK inhibition now has an explicit early oocyte/embryo safety gate.
 
-See [LIMK inhibitor triage](limk_inhibitor_triage.md), [TCF21–LIMK2 mechanism](tcf21_limk2_axis.md), [TCF21 stromal-state hypothesis](tcf21_stromal_hypothesis.md), [patient-level scoring](tcf21_limk2_scoring.md) and [ovarian-aware cell annotation](ovarian_cell_annotation.md).
+See [Core4 stromal-remodelling evidence](core4_stromal_remodelling.md), [LIMK inhibitor triage](limk_inhibitor_triage.md), [TCF21–LIMK2 mechanism](tcf21_limk2_axis.md), [TCF21 stromal-state hypothesis](tcf21_stromal_hypothesis.md), [patient-level scoring](tcf21_limk2_scoring.md) and [ovarian-aware cell annotation](ovarian_cell_annotation.md).
