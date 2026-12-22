@@ -46,3 +46,10 @@ Do not infer that LIMK2 mediates every phenotype in the fib-TCF21 state without 
 - **Mechanistic readout:** cofilin/actin-cytoskeleton remodelling.
 - **Not a validated therapy:** LIMKi 3.
 - **Not established:** human efficacy, ovarian endometrioma-specific efficacy, fertility safety or long-term uterine safety.
+
+
+## Drug-probe and reproductive-safety triage
+
+LIMKi 3/BMS-5 is a dual LIMK1/2 research probe, not a treatment lead. Independent reproductive studies report impaired porcine oocyte maturation and disrupted mouse embryo cleavage/compaction after LIMK1/2 inhibition. LIMK2 biology also intersects with spermatogenesis and platelet function. These findings make reproductive safety an early gating criterion. See [LIMK inhibitor triage](limk_inhibitor_triage.md) and [the compound comparison CSV](../metadata/limk_inhibitor_triage.csv).
+
+A future programme should validate LIMK2 dependency and target engagement before selecting an isoform-selective compound. Require p-cofilin, F/G-actin, kinase selectivity, granulosa/oocyte/embryo safety and systemic exposure data. Local delivery is only a hypothesis, not an established way to avoid reproductive toxicity.
