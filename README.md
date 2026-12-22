@@ -10,7 +10,7 @@
 |---|---|---|
 | Literature and pathway hypothesis review | Initial review assembled | Preclinical findings are not clinical efficacy |
 | GSE213216 sample manifest | Curated, 49 samples / 21 patients | Manifest validated; expression matrices not yet analysed |
-| Candidate target panel | 15 genes/pathway nodes | Hypothesis list, not validated targets |
+| Candidate target panel | Expanded multi-pathway gene panel + compound triage | Hypotheses only; no validated therapeutic target |
 | Selective ovarian GEO retrieval | Implemented; CI passed | Downloads per-sample filtered 10x matrices; data not yet downloaded here |
 | Donor-aware analysis plan | Implemented as reproducible workflow | Requires cell QC and reviewed cell-type annotation |
 | Differential expression / pseudobulk | Pipeline implemented; **not run** | No expression matrix is bundled; no biological result claimed |
@@ -19,7 +19,7 @@
 
 ## Research question
 
-Can ovarian endometrioma tissue show reproducible, cell-type-specific vulnerabilities involving Hippo/YAP signalling, ferritinophagy/ferroptosis resistance, hypoxia/metabolism, or lesion-associated immune signalling, while sparing normal ovarian cell populations?
+Can ovarian endometrioma tissue show reproducible, cell-type-specific vulnerabilities involving TCF21–LIMK2–cofilin cytoskeletal remodelling, Hippo/YAP signalling, ferritinophagy/ferroptosis resistance, hypoxia/metabolism, or lesion-associated immune signalling, while sparing normal ovarian cell populations?
 
 ## First dataset: GSE213216
 
@@ -54,10 +54,11 @@ The checks validate manifest structure and expected group counts. Pseudobulk uni
 
 ## Patient-level pseudobulk workflow
 
-A selective GEO downloader for the ovarian subset is available in [docs/selective_gse213216_data_access.md](docs/selective_gse213216_data_access.md); it downloads per-sample filtered 10x matrices rather than the full 15.7 GB archive. The reproducible AnnData-to-pseudobulk and edgeR workflow is available in [docs/gse213216_pseudobulk_workflow.md](docs/gse213216_pseudobulk_workflow.md). It collapses repeated libraries within patient and tissue class, analyses cell types separately, and requires at least 3 independent patients per group. The downloader and extraction tests are implemented. The matrices have not yet been downloaded in this environment, and the workflow has not been run on the study object. Run `python scripts/build_ovarian_anndata.py` after downloading to assemble sparse matrices with raw counts preserved, then `python scripts/qc_ovarian_anndata.py` for per-sample secondary QC. QC does not remove doublets or assign cell types. Cell-type labels remain unannotated until reviewed. Run `python scripts/build_ovarian_anndata.py` after download to combine the filtered matrices without normalization. Three GEO records (GSM6634272–GSM6634274) are raw-read-only without processed count matrices; two are endometrioma samples and one is eutopic endometrium. GSM6574509 has a processed archive but a later reanalysis reported only six stromal cells after QC. The sparse AnnData builder preserves raw counts and leaves cell types unannotated until reviewed.
+A selective GEO downloader for the ovarian subset is available in [docs/selective_gse213216_data_access.md](docs/selective_gse213216_data_access.md); it retrieves per-sample filtered 10x matrices rather than the full series archive. Run `python scripts/build_ovarian_anndata.py` after download, then `python scripts/qc_ovarian_anndata.py`. These steps preserve raw UMI counts and perform transparent per-sample secondary QC; they do not remove doublets or assign cell types. Review cell identities using the ovarian-aware [marker panel](metadata/ovarian_cell_marker_panel.csv) and [annotation guidance](docs/ovarian_cell_annotation.md). The donor-aware pseudobulk workflow is documented in [docs/gse213216_pseudobulk_workflow.md](docs/gse213216_pseudobulk_workflow.md).
 
-Per-sample QC is documented in [docs/ovarian_single_cell_qc.md](docs/ovarian_single_cell_qc.md). An ovarian-aware marker panel and annotation guidance are available in [metadata/ovarian_cell_marker_panel.csv](metadata/ovarian_cell_marker_panel.csv) and [docs/ovarian_cell_annotation.md](docs/ovarian_cell_annotation.md). The pseudobulk script refuses to run while every cell remains unannotated.
+After reviewed cell-type annotation, run `python scripts/score_tcf21_limk2_programs.py` to generate exploratory patient-level TCF21/LIMK2 and actin/adhesion expression scores. See [scoring documentation](docs/tcf21_limk2_scoring.md). These RNA scores do not measure kinase activity, cofilin phosphorylation, target engagement or therapeutic response. The matrices have not yet been downloaded or analysed in this environment; no expression result or drug candidate is claimed.
 
+LIMK inhibitors are not presumed fertility-safe. LIMKi 3 is retained as a mechanistic research probe only; published oocyte and early-embryo studies raise reproductive-development concerns. See [LIMK inhibitor triage](docs/limk_inhibitor_triage.md) and [compound comparison](metadata/limk_inhibitor_triage.csv).
 ## Data and privacy
 
 The repository includes public dataset metadata and research notes only. Do not commit identifiable patient information, private pathology reports, medical records, credentials, API tokens, or private clinical datasets. Patient-specific reports supplied in a chat are deliberately excluded from this public research repository.
