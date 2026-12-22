@@ -36,6 +36,8 @@ def main():
         sample=source[source.obs.geo_id.astype(str)==gsm].copy()
         sc.pp.calculate_qc_metrics(sample,qc_vars=["mt"],percent_top=None,log1p=False,inplace=True)
         before=sample.n_obs
+        median_genes_before=float(sample.obs.n_genes_by_counts.median()) if before else None
+        median_pct_mito_before=float(sample.obs.pct_counts_mt.median()) if before else None
         keep=(sample.obs.n_genes_by_counts>=args.min_genes)&(sample.obs.n_genes_by_counts<=args.max_genes)&(sample.obs.pct_counts_mt<=args.max_pct_mito)
         sample=sample[keep].copy()
         rows.append({
@@ -45,7 +47,9 @@ def main():
             "cells_before":int(before),
             "cells_after":int(sample.n_obs),
             "retained_pct":round(100*sample.n_obs/before,2) if before else 0,
-            "median_genes_before":float(source[source.obs.geo_id.astype(str)==gsm].obs.n_genes_by_counts.median()) if "n_genes_by_counts" in source.obs else None,
+            "median_genes_before":median_genes_before,
+            "median_pct_mito_before":median_pct_mito_before,
+            "median_genes_after":float(sample.obs.n_genes_by_counts.median()) if sample.n_obs else None,
             "min_genes":args.min_genes,
             "max_genes":args.max_genes,
             "max_pct_mito":args.max_pct_mito,
