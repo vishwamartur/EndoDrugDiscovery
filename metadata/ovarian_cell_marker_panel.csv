@@ -1,0 +1,14 @@
+cell_type,positive_markers,exclusion_or_boundary_markers,interpretation_notes,source
+Granulosa,FOXL2;AMH;HSD17B1;SERPINE2;GSTA1;INHBA;STAR,DCN;LUM;COL1A1,Use multi-gene co-expression; granulosa may be sparse or absent in cortical/lesion biopsies,https://www.nature.com/articles/s41467-019-11036-9
+Theca,CYP17A1;CYP11A1;STAR;PTCH2;LHCGR,FOXL2;AMH,Theca/stromal boundaries can be difficult; do not label from STAR alone,https://pmc.ncbi.nlm.nih.gov/articles/PMC10997207/
+Ovarian stromal fibroblast,DCN;LUM;COL1A1;COL3A1;PDGFRA;TCF21;APOE,PECAM1;VWF;RGS5;ACTA2,Stromal markers overlap with endometriosis-associated fibroblasts; annotate states separately after broad lineage call,https://pmc.ncbi.nlm.nih.gov/articles/PMC7052271/
+Pericyte_smooth_muscle,RGS5;ACTA2;TAGLN;MYH11;MCAM;RERGL,COL1A1;DCN;VWF,Keep mural/perivascular distinct from fibroblast where supported; smooth muscle and pericyte may need subclustering,https://pmc.ncbi.nlm.nih.gov/articles/PMC7052271/
+Blood_endothelial,PECAM1;CDH5;VWF;CLDN5;TM4SF1;CD34,RGS5;ACTA2,Confirm endothelial identity with multiple markers,https://pmc.ncbi.nlm.nih.gov/articles/PMC6639403/
+Lymphatic_endothelial,PROX1;PDPN;LYVE1;FLT4;CCL21,PECAM1;VWF,Small population; require coherent multi-marker expression,https://pmc.ncbi.nlm.nih.gov/articles/PMC10997207/
+Oocyte_germline,GDF9;ZP3;FIGLA;DDX4;DAZL;TUBB8;OOSP2,PTPRC;COL1A1,May be absent in dissociated tissue; no inference from absence,https://pmc.ncbi.nlm.nih.gov/articles/PMC7052271/
+Macrophage_monocyte,CD68;LST1;TYROBP;C1QA;C1QB;C1QC;CD14;FCER1G,CD3D;MS4A1,Distinguish macrophage states with secondary markers; avoid CSF1R alone,https://pmc.ncbi.nlm.nih.gov/articles/PMC6639403/
+T_cell,CD3D;CD3E;CD2;TRAC;CD8A;IL7R,MS4A1;LST1,Separate CD4-like and CD8-like subsets only with sufficient markers,https://pmc.ncbi.nlm.nih.gov/articles/PMC7052271/
+NK_cell,NKG7;GNLY;KLRD1;PRF1;CTSW,CD3D,Check T/NK boundary with CD3D and cytotoxic markers,https://pmc.ncbi.nlm.nih.gov/articles/PMC10997207/
+B_cell,MS4A1;CD79A;CD79B;CD37;CD74,CD3D;LST1,Plasma cells require separate markers such as MZB1 and JCHAIN,https://pmc.ncbi.nlm.nih.gov/articles/PMC7052271/
+Mast_cell,TPSAB1;TPSB2;CPA3;KIT;MS4A2,CD3D;LST1,Do not transfer endometrial mast labels to ovary without marker validation,https://pmc.ncbi.nlm.nih.gov/articles/PMC6639403/
+Epithelial_surface_or_tubal,KRT8;KRT18;KRT19;EPCAM;MUC1;PAX8,DCN;LUM,Surface epithelium may be poorly captured; distinguish ovarian surface from tubal-like epithelium cautiously,https://pmc.ncbi.nlm.nih.gov/articles/PMC10997207/
