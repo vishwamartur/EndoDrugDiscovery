@@ -28,3 +28,15 @@ These filtered 10x matrices are **not cell-type annotated**. They must undergo Q
 - GEO MINiML: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE213216&targ=self&form=xml&view=full
 - Atlas workflow: https://lawrenson-lab.github.io/AtlasEndometriosis/
 - Independent sample-level audit/reanalysis: https://github.com/DanielleLevy/EndoSignature-Net
+
+
+## Expected ovarian sample availability from the published GEO audit
+
+| Tissue class | GSM IDs | Processed-matrix status |
+|---|---|---|
+| Endometrioma | GSM6574509 | Archive exists; independent reanalysis reported only 6 stromal cells after QC |
+| Endometrioma | GSM6634272, GSM6634273 | No processed supplementary matrix listed; raw-read reprocessing would be a separate project |
+| Endometrioma | GSM6574516, GSM6574519, GSM6574525, GSM6574533, GSM6574546 | Processed sample archives available |
+| Unaffected ovary | GSM6574513, GSM6574538, GSM6574540, GSM6574545 | Processed sample archives available |
+
+This yields five endometrioma donors with processed matrices that may support stromal pseudobulk, plus four unaffected-ovary donors, before applying per-cell-type minimum-cell thresholds. GSM6574509 can be retained for non-stromal cell populations if its cell counts support them. The downloader uses GEO MINiML at runtime and records actual availability in its audit CSV; this table is a published-source expectation, not a substitute for a successful local download.
