@@ -13,7 +13,7 @@
 - Pseudobulk workflow now refuses to run if all cells remain unannotated.
 - TCF21-associated stromal-state hypothesis added from a November 2026 study.
 - Filtered-matrix extraction and donor-level aggregation unit tests included.
-- GitHub Actions syntax compilation, manifest validation and unit tests passed on earlier code commits; the latest QC-pipeline commit is awaiting its CI run.
+- GitHub Actions syntax compilation, manifest validation and unit tests passed on QC-pipeline commit `4b2b5ad8b3728f67cebbdf0c2f81a9773b4fea77`.
 
 ## Corrected data availability
 
