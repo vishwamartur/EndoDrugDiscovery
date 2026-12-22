@@ -14,6 +14,7 @@
 - TCF21-associated stromal-state hypothesis added from a November 2026 study.
 - March 2026 TCF21–LIMK2–cofilin mechanistic evidence reviewed and documented, including mouse-model intervention.
 - Patient-level exploratory TCF21/LIMK2 and actin/adhesion gene-set scoring script added; requires reviewed cell annotations and downloaded expression data.
+- LIMK inhibitor landscape triaged; LIMKi 3 retained as a research probe only because reproductive-development studies raise oocyte/embryo safety concerns.
 - Filtered-matrix extraction and donor-level aggregation unit tests included.
 - GitHub Actions syntax compilation, manifest validation and unit tests passed on QC-pipeline commit `4b2b5ad8b3728f67cebbdf0c2f81a9773b4fea77`.
 
@@ -46,6 +47,6 @@
 
 ## Immediate next milestone
 
-Download only the 10 processed ovarian sample archives (six endometrioma and four unaffected-ovary libraries), combine them into sparse AnnData with raw counts preserved, audit cell yields, and annotate with an ovarian-aware marker panel. Do not nominate a drug until target direction, independent replication and normal-ovary safety are better supported.
+Download only the 10 processed ovarian sample archives (six endometrioma and four unaffected-ovary libraries), combine them into sparse AnnData with raw counts preserved, audit cell yields, and annotate with an ovarian-aware marker panel. Do not nominate a drug until target direction, independent replication and reproductive safety are better supported. LIMK inhibition now has an explicit early oocyte/embryo safety gate.
 
-See [TCF21–LIMK2 mechanism](tcf21_limk2_axis.md), [TCF21 stromal-state hypothesis](tcf21_stromal_hypothesis.md), [patient-level scoring](tcf21_limk2_scoring.md) and [ovarian-aware cell annotation](ovarian_cell_annotation.md).
+See [LIMK inhibitor triage](limk_inhibitor_triage.md), [TCF21–LIMK2 mechanism](tcf21_limk2_axis.md), [TCF21 stromal-state hypothesis](tcf21_stromal_hypothesis.md), [patient-level scoring](tcf21_limk2_scoring.md) and [ovarian-aware cell annotation](ovarian_cell_annotation.md).
