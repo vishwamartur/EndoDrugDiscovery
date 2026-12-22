@@ -11,7 +11,7 @@
 | Literature and pathway hypothesis review | Initial review assembled | Preclinical findings are not clinical efficacy |
 | GSE213216 sample manifest | Curated, 49 samples / 21 patients | Manifest validated; expression matrices not yet analysed |
 | Candidate target panel | 15 genes/pathway nodes | Hypothesis list, not validated targets |
-| Donor-aware analysis plan | Implemented as reproducible workflow | Requires annotated h5ad with raw counts and cell labels |
+| Selective ovarian GEO retrieval | Implemented; CI passed | Downloads per-sample filtered 10x matrices; data not yet downloaded here |\n| Donor-aware analysis plan | Implemented as reproducible workflow | Requires cell QC and reviewed cell-type annotation |
 | Differential expression / pseudobulk | Pipeline implemented; **not run** | No expression matrix is bundled; no biological result claimed |
 | Compound screening / docking | **Not run** | No hit or drug candidate is claimed |
 | Experimental / clinical validation | Not started | Requires independent laboratory and clinical work |
@@ -51,7 +51,11 @@ python -m unittest discover -s tests -v
 
 The checks validate manifest structure and expected group counts. Pseudobulk unit tests verify donor-level aggregation, minimum-cell filtering, and rejection of normalized non-integer matrices. They do not analyse biological expression data.
 
-## Patient-level pseudobulk workflow\n\nA selective GEO downloader for the ovarian subset is available in [docs/selective_gse213216_data_access.md](docs/selective_gse213216_data_access.md); it downloads per-sample filtered 10x matrices rather than the full 15.7 GB archive. The reproducible AnnData-to-pseudobulk and edgeR workflow is available in [docs/gse213216_pseudobulk_workflow.md](docs/gse213216_pseudobulk_workflow.md). It collapses repeated libraries within patient and tissue class, analyses cell types separately, and requires at least 3 independent patients per group. The downloader and extraction tests are implemented. The matrices have not yet been downloaded in this environment, and the workflow has not been run on the study object. GEO records GSM6634272 and GSM6634273 do not have processed supplementary matrices; GSM6574509 has a processed archive but a later reanalysis reported only six stromal cells after QC.\n\n## Data and privacy
+## Patient-level pseudobulk workflow
+
+A selective GEO downloader for the ovarian subset is available in [docs/selective_gse213216_data_access.md](docs/selective_gse213216_data_access.md); it downloads per-sample filtered 10x matrices rather than the full 15.7 GB archive. The reproducible AnnData-to-pseudobulk and edgeR workflow is available in [docs/gse213216_pseudobulk_workflow.md](docs/gse213216_pseudobulk_workflow.md). It collapses repeated libraries within patient and tissue class, analyses cell types separately, and requires at least 3 independent patients per group. The downloader and extraction tests are implemented. The matrices have not yet been downloaded in this environment, and the workflow has not been run on the study object. GEO records GSM6634272 and GSM6634273 do not have processed supplementary matrices; GSM6574509 has a processed archive but a later reanalysis reported only six stromal cells after QC.
+
+## Data and privacy
 
 The repository includes public dataset metadata and research notes only. Do not commit identifiable patient information, private pathology reports, medical records, credentials, API tokens, or private clinical datasets. Patient-specific reports supplied in a chat are deliberately excluded from this public research repository.
 
