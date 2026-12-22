@@ -9,11 +9,12 @@ python -m pip install -r requirements-analysis.txt
 python scripts/download_gse213216_ovarian.py --metadata-only
 python scripts/download_gse213216_ovarian.py
 python scripts/build_ovarian_anndata.py
+python scripts/qc_ovarian_anndata.py
 ```
 
 The metadata-only command writes an availability audit without downloading matrices. The downloader uses per-sample GEO supplementary archives, converts NCBI FTP links to HTTPS, extracts only filtered 10x H5 or filtered Matrix Market files, and records archive byte size and streaming SHA-256 checksum. It excludes raw matrices, molecule-information files and spatial image payloads.
 
-Output is written under `data/GSE213216_ovarian/`; downloaded data are excluded from Git. The AnnData builder combines the selected sample matrices sparsely and preserves raw UMI counts in `layers['counts']`. It leaves cell types marked `Unannotated`; it does not invent cell labels or normalize/integrate expression.
+Output is written under `data/GSE213216_ovarian/`; downloaded data are excluded from Git. The AnnData builder writes `data/GSE213216_ovarian_annotated.h5ad`, combines the selected sample matrices sparsely and preserves raw UMI counts in `layers['counts']`. The QC step writes `data/GSE213216_ovarian_qc.h5ad` and a per-sample retention report. It leaves cell types marked `Unannotated`; it does not invent cell labels or normalize/integrate expression. Manually review cell identities with the ovarian-aware [marker panel](../metadata/ovarian_cell_marker_panel.csv) and [annotation guidance](ovarian_cell_annotation.md) before signature scoring or pseudobulk.
 
 ## Corrected sample-level availability
 
