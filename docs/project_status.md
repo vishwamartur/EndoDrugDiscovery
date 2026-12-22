@@ -7,23 +7,23 @@
 - 15-node candidate target panel packaged.
 - Donor-aware pseudobulk and edgeR workflow implemented.
 - Selective per-sample GEO downloader implemented for Endometrioma and Ovary classes.
-- Safe extraction of filtered 10x H5 or Matrix Market matrices implemented.
-- Unit tests cover donor aggregation, count validation, and filtered-matrix extraction.
-- GitHub Actions validation passed on commit `f5609eabed82c610973903eca38f72a7bbca51db`.
+- Sparse AnnData builder implemented; raw counts are preserved and cell labels remain unannotated.
+- Filtered-matrix extraction and donor-level aggregation unit tests included.
+- GitHub Actions validation passed on commit `86ce1030e737ce5079db2bce96ee95ee03ff82db`.
 
-## Data availability findings
+## Corrected data availability
 
-- The curated target comparison contains 8 endometrioma libraries from 7 patients and 4 unaffected-ovary libraries from 4 patients.
-- GEO records GSM6634272 and GSM6634273 are endometrioma samples without processed supplementary count matrices; they cannot be included in this processed-matrix workflow unless raw reads are independently reprocessed.
-- GSM6574509 has a processed archive, but an independent reanalysis reports only six stromal cells after QC in that sample. It may be excluded from stromal pseudobulk but could still contribute to other cell populations if their cell counts pass QC.
-- Therefore, the current processed-matrix stromal comparison may have at most 5 endometrioma patients versus 4 unaffected-ovary patients, before further QC and cell-type minimum-cell filters.
+- The curated comparison contains 8 endometrioma libraries from 7 patients and 4 unaffected-ovary libraries from 4 patients.
+- Three GEO records (GSM6634272, GSM6634273, GSM6634274) have raw reads but no processed count matrices. Two are endometrioma samples from patient 2; GSM6634274 is eutopic endometrium and not in the ovarian comparison.
+- Six endometrioma libraries have processed archives. GSM6574509 had only six stromal cells after QC in an independent reanalysis, leaving at most five endometrioma patients with usable stromal profiles versus four unaffected-ovary patients, before project-specific QC.
+- The independent reanalysis also found poor transfer of endometrial cell labels to ovary, including implausible mast-cell assignments. Our cell annotations must therefore be independently marker-validated.
 - No expression matrices have yet been downloaded or analysed in this environment.
 
 ## Not completed
 
-- Run the selective downloader and verify actual file availability / checksums.
-- QC, integrate and annotate the individual 10x matrices.
-- Confirm raw UMI counts, sample labels, cell-type labels and donor mapping.
+- Run selective downloader and verify actual file availability / checksums.
+- Perform cell QC, doublet review and cell-type annotation.
+- Confirm raw UMI counts, sample labels and patient mapping.
 - Run donor-level pseudobulk differential expression.
 - Validate findings in independent datasets.
 - Perform compound target engagement, selectivity, docking or virtual screening.
@@ -39,4 +39,4 @@
 
 ## Immediate next milestone
 
-Download only the available ovarian sample archives, generate an availability/QC report, and create a sample-level AnnData object with raw counts preserved. Then annotate cell populations and run donor-level pseudobulk. Do not nominate a drug until target direction, independent replication and normal-ovary safety are better supported.
+Download only the 10 processed ovarian sample archives (six endometrioma and four unaffected-ovary libraries), combine them into sparse AnnData with raw counts preserved, audit cell yields, and annotate with an ovarian-aware marker panel. Do not nominate a drug until target direction, independent replication and normal-ovary safety are better supported.
