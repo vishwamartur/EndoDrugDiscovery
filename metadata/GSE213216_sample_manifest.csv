@@ -22,18 +22,18 @@ patient_id,sample_id,major_class,anatomic_annotation,geo_id
 9,Sample21,Endometrioma,Ovarian cyst (R),GSM6574525
 9,Sample22,Endometriosis,Perimetrium (R),GSM6574526
 9,Sample23,Endometriosis,Perirectal fat,GSM6574527
-10,Sample24,Eutopic Endometritrium,Endometrium,GSM6574528
+10,Sample24,Eutopic Endometritrium,Endometritrium,GSM6574528
 10,Sample25,No endometriosis detected,Uterosacral ligament (L),GSM6574529
 10,Sample26,Endometriosis,Uterosacral ligament (R),GSM6574530
 10,Sample27,No endometriosis detected,Bladder,GSM6574531
 11,Sample28,Endometriosis,Pelvic side wall (L),GSM6574532
 11,Sample29,Endometrioma,Ovarian cyst (L),GSM6574533
 11,Sample30,Eutopic Endometrium,Endometrium,GSM6574534
-12,Sample31,Eutopic Endometrium,Endometritrium,GSM6574535
+12,Sample31,Eutopic Endometritrium,Endometritrium,GSM6574535
 13,Sample32,Eutopic Endometrium,Endometrium,GSM6574536
 14,Sample33,Endometriosis,Endometriosis (R),GSM6574537
 14,Sample34,Ovary,Ovary (L),GSM6574538
-14,Sample35,Eutopic Endometrium,Endometritrium,GSM6574539
+14,Sample35,Eutopic Endometritrium,Endometritrium,GSM6574539
 15,Sample36,Ovary,Ovary (R),GSM6574540
 16,Sample37,Endometriosis,Ovarian fossa (L),GSM6574541
 16,Sample38,Eutopic Endometrium,Endometrium,GSM6574542
