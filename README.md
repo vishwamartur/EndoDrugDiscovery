@@ -11,7 +11,8 @@
 | Literature and pathway hypothesis review | Initial review assembled | Preclinical findings are not clinical efficacy |
 | GSE213216 sample manifest | Curated, 49 samples / 21 patients | Manifest validated; expression matrices not yet analysed |
 | Candidate target panel | 15 genes/pathway nodes | Hypothesis list, not validated targets |
-| Selective ovarian GEO retrieval | Implemented; CI passed | Downloads per-sample filtered 10x matrices; data not yet downloaded here |\n| Donor-aware analysis plan | Implemented as reproducible workflow | Requires cell QC and reviewed cell-type annotation |
+| Selective ovarian GEO retrieval | Implemented; CI passed | Downloads per-sample filtered 10x matrices; data not yet downloaded here |
+| Donor-aware analysis plan | Implemented as reproducible workflow | Requires cell QC and reviewed cell-type annotation |
 | Differential expression / pseudobulk | Pipeline implemented; **not run** | No expression matrix is bundled; no biological result claimed |
 | Compound screening / docking | **Not run** | No hit or drug candidate is claimed |
 | Experimental / clinical validation | Not started | Requires independent laboratory and clinical work |
