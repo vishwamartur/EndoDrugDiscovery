@@ -14,3 +14,8 @@ SLC2A1,Glucose transport,Medium,Cell-specific expression and glycolysis score,Me
 EPHA2,Receptor tyrosine kinase,Medium,Lesion epithelial/stromal enrichment,Expression is not proof of dependency
 EPHA4,Receptor tyrosine kinase,Medium,Lesion epithelial/stromal enrichment,Expression is not proof of dependency
 CSF1R,Macrophage signalling,Medium,Macrophage abundance and receptor signature,Systemic macrophage suppression risk
+TCF21,Stromal lineage/state transcription factor,High,Assess fib-TCF21 state abundance and lesion-stromal dependency; compare TCF21-high and TCF21-low stromal programs,2026 study reports knockdown-associated reductions in proliferation migration and spheroid growth but not in-vivo lesion efficacy or direct regulated-cell-death execution
+NEXN,TCF21-associated stromal-state marker,Medium,Co-expression and cell-state localization with TCF21,Marker/supporting node rather than established therapeutic target
+IFI44L,TCF21-associated interferon/stress marker,Low,Assess co-localization and interferon-state confounding,State marker; may reflect inflammatory context rather than causal dependency
+WNT2B,TCF21-associated stromal signaling marker,Medium,Assess WNT pathway activity and cell-state specificity,Expression alone does not establish WNT ligand dependence
+SPRR2F,TCF21-associated stromal-state marker,Low,Assess co-expression and tissue localization,State marker; functional role in endometriosis remains uncertain
