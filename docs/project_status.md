@@ -8,6 +8,9 @@
 - Donor-aware pseudobulk and edgeR workflow implemented.
 - Selective per-sample GEO downloader implemented for Endometrioma and Ovary classes.
 - Sparse AnnData builder implemented; raw counts are preserved and cell labels remain unannotated.
+- Ovarian-aware marker panel and annotation guidance added.
+- Pseudobulk workflow now refuses to run if all cells remain unannotated.
+- TCF21-associated stromal-state hypothesis added from a November 2026 study.
 - Filtered-matrix extraction and donor-level aggregation unit tests included.
 - GitHub Actions validation passed on commit `86ce1030e737ce5079db2bce96ee95ee03ff82db`.
 
@@ -31,12 +34,15 @@
 
 ## Current leading hypotheses (not validated targets)
 
-1. USP33–LATS1–YAP/TEAD and ferritinophagy/ferroptosis regulation.
-2. SLC1A5–c-MYC–ROS/glutamine metabolism as a ferroptosis sensitivity axis.
-3. GPX4/SLC7A11 antioxidant defence.
-4. Hypoxia/glycolysis and EPHA2/EPHA4 as secondary lesion biology.
-5. CSF1R macrophage signalling as a secondary immune hypothesis.
+1. TCF21-associated fibrotic stromal state (new high-priority biology hypothesis; not yet a validated drug target).
+2. USP33–LATS1–YAP/TEAD and ferritinophagy/ferroptosis regulation.
+3. SLC1A5–c-MYC–ROS/glutamine metabolism as a ferroptosis sensitivity axis.
+4. GPX4/SLC7A11 antioxidant defence.
+5. Hypoxia/glycolysis and EPHA2/EPHA4 as secondary lesion biology.
+6. CSF1R macrophage signalling as a secondary immune hypothesis.
 
 ## Immediate next milestone
 
 Download only the 10 processed ovarian sample archives (six endometrioma and four unaffected-ovary libraries), combine them into sparse AnnData with raw counts preserved, audit cell yields, and annotate with an ovarian-aware marker panel. Do not nominate a drug until target direction, independent replication and normal-ovary safety are better supported.
+
+See [TCF21 stromal hypothesis](tcf21_stromal_hypothesis.md) and [ovarian-aware cell annotation](ovarian_cell_annotation.md).
