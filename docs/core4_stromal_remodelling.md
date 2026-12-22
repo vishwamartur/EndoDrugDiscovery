@@ -12,7 +12,7 @@ They selected a four-gene module:
 
 In GSE213216, the study compared 28 ectopic lesion libraries from 12 participants with 9 eutopic libraries from 9 participants. Participant-level stromal Core4 scores were higher in lesions (difference 0.46; mixed-model estimate 0.49, 95% CI 0.35–0.64; adjusted p=1.6×10⁻⁷). The module exceeded many size-matched random modules, but ranked only in the top 4.3% of a functionally constrained one-gene-per-axis null, a modest margin.
 
-The authors explicitly report that the contrast against non-lesional pelvic/ovarian tissue did not hold within participants with endometriosis. The study does not establish ovarian-endometrioma specificity, a causal target, a validated biomarker, or drug sensitivity.
+The authors report that the lesion-versus-non-lesional pelvic/ovarian contrast was significant in the overall comparison, but **did not hold within the subgroup of non-lesional samples from participants who had endometriosis** (model estimate 0.12, 95% CI −0.07 to 0.32; p=0.20). This weakens disease-specific interpretation of the module for the ovarian question. The study does not establish ovarian-endometrioma specificity, a causal target, a validated biomarker, or drug sensitivity.
 
 Primary source:
 - https://www.frontiersin.org/journals/genetics/articles/10.3389/fgene.2026.1887968/full
@@ -26,7 +26,7 @@ Run after downloading, QC and reviewing cell-type annotations:
 
 ```bash
 python scripts/score_tcf21_limk2_programs.py \
-  --input data/GSE213216_ovarian_qc_annotated.h5ad \
+  --input data/GSE213216_ovarian_qc.h5ad \
   --output results/stromal_program_patient_scores.csv
 ```
 
@@ -50,4 +50,4 @@ It aggregates repeated libraries within patient × tissue × cell type. It does 
 
 ## Project decision
 
-Core4 becomes a **high-priority stromal remodelling signature** for independent ovarian tissue analysis. The module is not a drug target and no compound is nominated from this evidence.
+Core4 remains a **candidate stromal-remodelling signature** for exploratory ovarian tissue analysis. It is not evidence of an ovarian-endometrioma-specific vulnerability. The module is not a drug target and no compound is nominated from this evidence.
