@@ -4,7 +4,7 @@
 
 - Initial literature hypothesis map assembled.
 - GSE213216 49-library project manifest curated.
-- 15-node candidate target panel packaged.
+- Expanded multi-pathway target panel packaged, including TCF21–LIMK2 and Core4 stromal-remodelling genes.
 - Donor-aware pseudobulk and edgeR workflow implemented.
 - Selective per-sample GEO downloader implemented for Endometrioma and Ovary classes.
 - Sparse AnnData builder implemented; raw counts are preserved and cell labels remain unannotated.
@@ -16,7 +16,7 @@
 - Patient-level exploratory TCF21/LIMK2, actin/adhesion and published Core4 stromal-remodelling gene-set scoring script added; requires reviewed cell annotations and downloaded expression data.
 - Core4 evidence from a December 2026 independent secondary analysis documented; its strongest validation is lesion-versus-eutopic, not ovarian-endometrioma-specific.
 - LIMK inhibitor landscape triaged; LIMKi 3 retained as a research probe only because reproductive-development studies raise oocyte/embryo safety concerns.
-- Filtered-matrix extraction and donor-level aggregation unit tests included.
+- Filtered-matrix extraction, donor-level aggregation and target-panel integrity unit tests included.
 - GitHub Actions syntax compilation, manifest validation and unit tests passed on QC-pipeline commit `4b2b5ad8b3728f67cebbdf0c2f81a9773b4fea77`.
 
 ## Corrected data availability
