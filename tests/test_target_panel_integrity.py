@@ -13,6 +13,10 @@ class TargetPanelIntegrityTests(unittest.TestCase):
         genes = [row["target_or_gene"] for row in rows]
         self.assertEqual(len(genes), len(set(genes)))
         self.assertNotIn("target_or_gene", genes)
+        with path.open(newline="", encoding="utf-8") as handle:
+            for row in csv.DictReader(handle):
+                self.assertEqual(len(row), 5)
+                self.assertTrue(all(value is not None for value in row.values()))
 
     def test_core4_genes_are_in_target_panel(self):
         path = ROOT / "metadata" / "target_panel.csv"
