@@ -7,7 +7,7 @@ present in the project manifest, and downloads each available per-sample
 supplementary archive. Raw sequencing reads and Visium files are not downloaded.
 """
 from __future__ import annotations
-import argparse, csv, hashlib, re, shutil, tarfile, urllib.request, xml.etree.ElementTree as ET
+import argparse, csv, hashlib, shutil, tarfile, urllib.request, xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -22,7 +22,7 @@ def fetch(url, dest):
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists() and dest.stat().st_size:
         return
-    req = urllib.request.Request(url, headers={"User-Agent": "EndoDrugDiscovery/0.1 research workflow"})
+    url = url.replace("ftp://ftp.ncbi.nlm.nih.gov/", "https://ftp.ncbi.nlm.nih.gov/")\n    req = urllib.request.Request(url, headers={"User-Agent": "EndoDrugDiscovery/0.1 research workflow"})
     tmp = dest.with_suffix(dest.suffix + ".partial")
     try:
         with urllib.request.urlopen(req, timeout=90) as response, tmp.open("wb") as out:
@@ -104,7 +104,7 @@ def main():
             status = "metadata_available"
         record = {"geo_id": gsm, "patient_id": row["patient_id"], "sample_id": row["sample_id"],
                   "major_class": row["major_class"], "geo_tissue": rec["tissue"] if rec else "",
-                  "download_url": urls[0] if urls else "", "status": status, "matrix_files": ""}
+                  "download_url": urls[0] if urls else "", "status": status, "matrix_files": "", "archive_bytes": "", "archive_sha256": ""}
         if urls and not args.metadata_only:
             url = urls[0]
             filename = Path(urlparse(url).path).name or f"{gsm}.tar.gz"
