@@ -8,11 +8,12 @@
 - Donor-aware pseudobulk and edgeR workflow implemented.
 - Selective per-sample GEO downloader implemented for Endometrioma and Ovary classes.
 - Sparse AnnData builder implemented; raw counts are preserved and cell labels remain unannotated.
+- Per-sample secondary QC pipeline implemented with explicit gene-count and mitochondrial thresholds; doublets are not automatically removed.
 - Ovarian-aware marker panel and annotation guidance added.
 - Pseudobulk workflow now refuses to run if all cells remain unannotated.
 - TCF21-associated stromal-state hypothesis added from a November 2026 study.
 - Filtered-matrix extraction and donor-level aggregation unit tests included.
-- GitHub Actions validation passed on commit `86ce1030e737ce5079db2bce96ee95ee03ff82db`.
+- GitHub Actions syntax compilation, manifest validation and unit tests passed on earlier code commits; the latest QC-pipeline commit is awaiting its CI run.
 
 ## Corrected data availability
 
