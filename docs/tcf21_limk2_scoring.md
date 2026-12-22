@@ -1,22 +1,27 @@
-# TCF21–LIMK2 expression-program scoring
+# Ovarian stromal programme scoring
 
-After downloading, QC and independently reviewing ovarian cell-type annotations, run:
+After selective matrix download, AnnData construction, per-sample QC and manual ovarian-aware annotation, run:
 
 ```bash
-python scripts/score_tcf21_limk2_programs.py
+python scripts/score_tcf21_limk2_programs.py \
+  --input data/GSE213216_ovarian_qc.h5ad \
+  --output results/stromal_program_patient_scores.csv
 ```
 
-Default input: `data/GSE213216_ovarian_qc_annotated.h5ad`
+The script selects only reviewed cell labels matching `(stromal|fibroblast)` in the two ovarian tissue classes: `Endometrioma` and `Ovary`. Unannotated, unknown, uncertain, epithelial, immune, endothelial and non-ovarian cells are excluded. Change `--cell-type-pattern` only when the annotation vocabulary justifies it.
 
-Default output: `results/tcf21_limk2_patient_scores.csv`
-
-The script calculates exploratory Scanpy gene-set scores for:
+It calculates exploratory Scanpy scores for:
 - `fib_TCF21_state`: TCF21, NEXN, IFI44L, WNT2B, SPRR2F.
 - `TCF21_LIMK2_axis`: TCF21, LIMK2, CFL1, LIMK1, SSH1, SSH2.
-- `actin_adhesion_context`: LIMK/cofilin and actin/adhesion context genes.\n- `Core4_stromal_remodelling`: TNXB, SULF1, PHLDB2 and FN1, an independently published 2026 stromal module. See [Core4 evidence and interpretation](core4_stromal_remodelling.md).
+- `actin_adhesion_context`: LIMK/cofilin and actin/adhesion context genes.
+- `Core4_stromal_remodelling`: TNXB, SULF1, PHLDB2 and FN1.
 
-It normalizes a working copy of raw counts, then reports patient × tissue × cell-type mean scores. Repeated libraries from the same patient are pooled within the grouping; cells are not treated as independent replicates. Groups below 20 cells are omitted by default and the threshold can be changed.
+The output is aggregated by patient × tissue class × cell type, with repeated libraries pooled within the same patient/tissue/cell type. Groups below 20 cells are omitted by default. The four-gene Core4 score is skipped unless at least three genes are detected by default; gene detection and missingness must be reported.
 
-**Interpretation boundary:** RNA gene-set scores do not measure TCF21 protein activity, LIMK2 kinase activity, cofilin phosphorylation, actin dynamics, target dependency, drug response or toxicity. They are prioritization readouts only. The input must contain reviewed cell-type annotations; the script intentionally stops if all labels are Unannotated/Unknown/Uncertain.
+## Interpretation
 
-The normal-ovary comparison is a safety flag only. Granulosa/theca/stromal expression patterns do not replace functional reproductive toxicology.
+These are descriptive normalized-RNA scores, not differential-expression tests. They do not measure TCF21 protein activity, LIMK2 kinase activity, cofilin phosphorylation, actin dynamics, target dependency, drug response or toxicity.
+
+Core4's published external validation is primarily ectopic lesion versus eutopic endometrium. The paper reports that its contrast with non-lesional pelvic/ovarian tissue was not significant when restricted to participants with endometriosis. It therefore does not establish ovarian-endometrioma specificity. See [Core4 evidence and limitations](core4_stromal_remodelling.md).
+
+The ovarian comparator has only four donors in the curated manifest, and endometrioma samples have limited donor-level representation. Treat all findings as exploratory and show patient-level points rather than treating cells as independent observations. Normal-ovary expression is a safety-context flag, not a reproductive toxicology assay.
