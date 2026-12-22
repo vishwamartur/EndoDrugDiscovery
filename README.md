@@ -37,7 +37,7 @@ The endometrioma-versus-unaffected-ovary comparison is exploratory and underpowe
 
 ## Candidate biology
 
-The initial panel includes USP33–LATS1–YAP/TAZ, ferritinophagy and ferroptosis defence (GPX4, SLC7A11, NCOA4, FTH1), hypoxia/glycolysis (HIF1A, SLC2A1), miR-21/CDC25A, EPHA2/EPHA4 and CSF1R. See [metadata/target_panel.csv](metadata/target_panel.csv) and [docs/literature_review.md](docs/literature_review.md).
+New 2026 literature adds a TCF21-associated fibrotic stromal state (TCF21, NEXN, IFI44L, WNT2B, SPRR2F) as a high-priority biology hypothesis; see [the TCF21 evidence note](docs/tcf21_stromal_hypothesis.md). The initial panel also includes USP33–LATS1–YAP/TAZ, ferritinophagy and ferroptosis defence (GPX4, SLC7A11, NCOA4, FTH1), hypoxia/glycolysis (HIF1A, SLC2A1), miR-21/CDC25A, EPHA2/EPHA4 and CSF1R. See [metadata/target_panel.csv](metadata/target_panel.csv) and [docs/literature_review.md](docs/literature_review.md).
 
 These are **research hypotheses**. RNA abundance does not establish protein activity, pathway flux, target dependency, drug response, or ovarian safety.
 
@@ -56,7 +56,9 @@ The checks validate manifest structure and expected group counts. Pseudobulk uni
 
 A selective GEO downloader for the ovarian subset is available in [docs/selective_gse213216_data_access.md](docs/selective_gse213216_data_access.md); it downloads per-sample filtered 10x matrices rather than the full 15.7 GB archive. The reproducible AnnData-to-pseudobulk and edgeR workflow is available in [docs/gse213216_pseudobulk_workflow.md](docs/gse213216_pseudobulk_workflow.md). It collapses repeated libraries within patient and tissue class, analyses cell types separately, and requires at least 3 independent patients per group. The downloader and extraction tests are implemented. The matrices have not yet been downloaded in this environment, and the workflow has not been run on the study object. Run `python scripts/build_ovarian_anndata.py` after downloading to assemble sparse matrices with raw counts preserved. Cell-type labels remain unannotated until reviewed. Run `python scripts/build_ovarian_anndata.py` after download to combine the filtered matrices without normalization. Three GEO records (GSM6634272–GSM6634274) are raw-read-only without processed count matrices; two are endometrioma samples and one is eutopic endometrium. GSM6574509 has a processed archive but a later reanalysis reported only six stromal cells after QC. The sparse AnnData builder preserves raw counts and leaves cell types unannotated until reviewed.
 
-An ovarian-aware marker panel and annotation guidance are available in [metadata/ovarian_cell_marker_panel.csv](metadata/ovarian_cell_marker_panel.csv) and [docs/ovarian_cell_annotation.md](docs/ovarian_cell_annotation.md). The pseudobulk script refuses to run while every cell remains unannotated.\n\n## Data and privacy
+An ovarian-aware marker panel and annotation guidance are available in [metadata/ovarian_cell_marker_panel.csv](metadata/ovarian_cell_marker_panel.csv) and [docs/ovarian_cell_annotation.md](docs/ovarian_cell_annotation.md). The pseudobulk script refuses to run while every cell remains unannotated.
+
+## Data and privacy
 
 The repository includes public dataset metadata and research notes only. Do not commit identifiable patient information, private pathology reports, medical records, credentials, API tokens, or private clinical datasets. Patient-specific reports supplied in a chat are deliberately excluded from this public research repository.
 
