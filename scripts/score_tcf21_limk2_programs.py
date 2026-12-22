@@ -14,12 +14,13 @@ SIGNATURES = {
     "fib_TCF21_state": ["TCF21", "NEXN", "IFI44L", "WNT2B", "SPRR2F"],
     "TCF21_LIMK2_axis": ["TCF21", "LIMK2", "CFL1", "LIMK1", "SSH1", "SSH2"],
     "actin_adhesion_context": ["LIMK2", "CFL1", "LIMK1", "SSH1", "SSH2", "ACTB", "ACTG1", "VCL", "PXN", "ITGA5", "FN1"],
+    "Core4_stromal_remodelling": ["TNXB", "SULF1", "PHLDB2", "FN1"],
 }
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input",type=Path,default=Path("data/GSE213216_ovarian_qc_annotated.h5ad"))
-    p.add_argument("--output",type=Path,default=Path("results/tcf21_limk2_patient_scores.csv"))
+    p.add_argument("--output",type=Path,default=Path("results/stromal_program_patient_scores.csv"))
     p.add_argument("--min-cells",type=int,default=20)
     p.add_argument("--min-genes-per-signature",type=int,default=3)
     args=p.parse_args()
