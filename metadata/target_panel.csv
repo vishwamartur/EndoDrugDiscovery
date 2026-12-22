@@ -1,0 +1,16 @@
+target_or_gene,mechanism,priority,what_to_test,key_caveat
+USP33,Deubiquitination/ferritinophagy/Hippo-YAP,High,Expression and pathway association in lesion stromal cells,Single recent mechanistic study; direction and cell specificity need replication
+LATS1,Hippo pathway kinase,High,Expression plus inferred pathway activity,Transcript abundance does not establish kinase activity
+YAP1,Hippo mechanotransduction,High,Cell-type-specific expression and TEAD target signature,Nuclear localisation/protein activity not measurable from standard scRNA alone
+WWTR1,TAZ/Hippo mechanotransduction,Medium,Compare with YAP1 and TEAD signature,Compensatory signalling possible
+MIR21,MicroRNA regulation,Medium,Use dedicated small-RNA data or orthogonal assays,Standard 10x 3-prime scRNA is unreliable for mature miRNA quantification
+CDC25A,Cell-cycle regulation,Medium,Test downstream association,Direct activation may disrupt normal cell-cycle control
+GPX4,Ferroptosis defence,High,Cell-specific expression and redox signature,Expression alone cannot measure ferroptosis sensitivity
+SLC7A11,Cystine transport/redox defence,High,Cell-specific expression and pathway score,Normal ovarian cells also depend on redox protection
+NCOA4,Ferritinophagy,Medium,Expression and co-expression with lysosomal markers,Flux requires functional assay
+FTH1,Ferritin iron storage,Medium,Expression by cell population,Abundance does not measure labile iron pool
+HIF1A,Hypoxia response,Medium,Hypoxia response signature,Transcript abundance is not equivalent to HIF1A stabilisation
+SLC2A1,Glucose transport,Medium,Cell-specific expression and glycolysis score,Metabolic flux requires functional assay
+EPHA2,Receptor tyrosine kinase,Medium,Lesion epithelial/stromal enrichment,Expression is not proof of dependency
+EPHA4,Receptor tyrosine kinase,Medium,Lesion epithelial/stromal enrichment,Expression is not proof of dependency
+CSF1R,Macrophage signalling,Medium,Macrophage abundance and receptor signature,Systemic macrophage suppression risk

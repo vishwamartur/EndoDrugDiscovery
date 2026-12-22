@@ -1,0 +1,6 @@
+cff-version: 1.2.0
+message: "If you use this repository, cite the repository and the original public datasets and publications listed in docs/literature_review.md."
+title: "EndoDrugDiscovery"
+type: software
+abstract: "Computational research framework for exploring endometriosis and ovarian endometrioma biology with donor-aware public single-cell transcriptomic analysis."
+license: MIT

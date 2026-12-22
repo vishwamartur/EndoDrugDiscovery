@@ -1,0 +1,13 @@
+.Rhistory
+.RData
+.Rproj.user/
+__pycache__/
+*.py[cod]
+.env
+.DS_Store
+*.h5
+*.h5ad
+*.rds
+*.RData
+*.mtx
+*.mtx.gz
