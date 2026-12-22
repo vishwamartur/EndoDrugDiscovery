@@ -18,7 +18,7 @@ EXPECTED = {"Endometrioma", "Ovary"}
 def text(node):
     return " ".join("".join(node.itertext()).split()) if node is not None else ""
 
-def fetch(url, dest):
+def sha256_file(path):\n    digest = hashlib.sha256()\n    with path.open("rb") as handle:\n        for chunk in iter(lambda: handle.read(8 * 1024 * 1024), b""):\n            digest.update(chunk)\n    return digest.hexdigest()\n\ndef fetch(url, dest):
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists() and dest.stat().st_size:
         return
