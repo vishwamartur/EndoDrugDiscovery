@@ -18,7 +18,6 @@ SIGNATURES = {
 
 def select_stromal_ovarian_cells(obs: pd.DataFrame, cell_type_pattern: str = r"(stromal|fibroblast)") -> pd.Series:
     """Select reviewed stromal/fibroblast cells from endometrioma or ovary samples."""
-    import re
     required={"major_class","cell_type"}
     missing=required-set(obs.columns)
     if missing:
