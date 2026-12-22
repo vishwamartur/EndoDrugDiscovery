@@ -11,3 +11,6 @@ __pycache__/
 *.RData
 *.mtx
 *.mtx.gz
+
+# Downloaded GEO source data and extracted matrices
+data/
