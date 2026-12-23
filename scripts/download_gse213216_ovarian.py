@@ -184,6 +184,27 @@ def parse_soft_sample(text: str) -> dict:
     }
 
 
+def resolve_sample_supplementary_urls(gsm: str, values: list[str]) -> list[str]:
+    """Resolve GEO SOFT filenames to their canonical per-GSM FTP URLs."""
+    prefix = gsm[:-3] + "nnn"
+    base = f"https://ftp.ncbi.nlm.nih.gov/geo/samples/{prefix}/{gsm}/suppl/"
+    resolved = []
+    for value in values:
+        item = value.strip()
+        if not item or item.casefold() == "none":
+            continue
+        if item.startswith(("https://", "http://", "ftp://")):
+            url = item
+        else:
+            filename = Path(urlparse(item).path or item).name
+            if not filename:
+                continue
+            url = base + filename
+        if url.lower().endswith((".tar.gz", ".tgz")):
+            resolved.append(url.replace("ftp://ftp.ncbi.nlm.nih.gov/", "https://ftp.ncbi.nlm.nih.gov/"))
+    return resolved
+
+
 def fetch_soft_sample(gsm: str) -> dict:
     """Fetch a single GSM's official SOFT record when family MINiML parsing is empty."""
     url = (
@@ -264,14 +285,15 @@ def main() -> None:
         else:
             metadata_source = "MINiML"
 
+        sample_urls = resolve_sample_supplementary_urls(gsm, sample.get("urls", []))
         if not sample.get("tissue") and not sample.get("source"):
             urls, status = [], "metadata_unavailable"
         elif not tissue_matches(sample, row):
             urls, status = [], "metadata_mismatch"
-        elif not sample["urls"]:
+        elif not sample_urls:
             urls, status = [], "no_processed_supplementary_archive"
         else:
-            urls, status = sample["urls"], "metadata_available"
+            urls, status = sample_urls, "metadata_available"
 
         record = {
             "geo_id": gsm,
