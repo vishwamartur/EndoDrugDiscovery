@@ -11,9 +11,10 @@
 | Literature and pathway hypothesis review | Initial review assembled | Preclinical findings are not clinical efficacy |
 | GSE213216 sample manifest | Curated, 49 samples / 21 patients | Manifest validated; expression matrices not yet analysed |
 | Candidate target panel | Expanded multi-pathway gene panel + compound triage | Hypotheses only; no validated therapeutic target |
-| Selective ovarian GEO retrieval | Implemented; parser fix committed; full acquisition/QC rerun in progress | Previous run exposed a MINiML tissue-metadata parsing defect; corrected parser now handles singular/plural characteristic tags; no usable matrix result is claimed until rerun completes |
+| Selective ovarian GEO retrieval | Implemented; metadata and supplementary-file fallback fixes committed; rerun in progress | GEO MINiML omitted per-sample archive links even when tissue metadata existed; SOFT fallback now runs when archive metadata is missing and resolves filenames through the official GSM supplementary directory; no matrix result is claimed until the rerun completes |
 | Donor-aware analysis plan | Implemented as reproducible workflow | Requires cell QC and reviewed cell-type annotation |
 | Differential expression / pseudobulk | Pipeline implemented; **not run** | Awaiting successful matrix retrieval, QC and reviewed cell-type labels; no biological result claimed |
+| Target/compound evidence product | Initial blueprint and claim-level evidence ledger implemented | Evidence levels are descriptive, not additive scores; no candidate is promoted without target engagement, selectivity and reproductive-safety evidence |
 | Compound screening / docking | **Not run** | No hit or drug candidate is claimed |
 | Experimental / clinical validation | Not started | Requires independent laboratory and clinical work |
 
@@ -59,7 +60,7 @@ A selective GEO downloader for the ovarian subset is available in [docs/selectiv
 After reviewed cell-type annotation, run `python scripts/score_tcf21_limk2_programs.py` to generate exploratory patient-level TCF21/LIMK2, actin/adhesion and Core4 scores restricted to reviewed ovarian stromal/fibroblast cells. Then run `python scripts/compare_stromal_scores.py` for exact donor-label permutation tests, patient-bootstrap intervals and BH-adjusted exploratory comparisons. See [scoring documentation](docs/tcf21_limk2_scoring.md) and [Core4 evidence](docs/core4_stromal_remodelling.md). These RNA scores do not measure kinase activity, cofilin phosphorylation, target engagement or therapeutic response. The matrices have not yet been downloaded or analysed in this environment; no expression result or drug candidate is claimed.
 
 LIMK inhibitors are not presumed fertility-safe. LIMKi 3 is retained as a mechanistic research probe only; published oocyte and early-embryo studies raise reproductive-development concerns. See [LIMK inhibitor triage](docs/limk_inhibitor_triage.md) and [compound comparison](metadata/limk_inhibitor_triage.csv).
-A GitHub-hosted manual retrieval option is documented in [the Actions workflow guide](docs/github_ovarian_data_workflow.md). Run **Actions → Retrieve and QC ovarian GEO data → Run workflow** to attempt the selective download and optionally build/QC AnnData; the audit and processed outputs are retained as a seven-day workflow artifact, not committed to Git. This workflow has not yet been run, so no downloaded expression dataset or biological result is claimed.
+A GitHub-hosted retrieval workflow is documented in [the Actions workflow guide](docs/github_ovarian_data_workflow.md). Recent runs have executed but failed before AnnData construction because the downloader did not capture sample supplementary filenames from GEO MINiML. The SOFT fallback and per-GSM filename resolver are now implemented and being re-tested. No downloaded expression dataset or biological result is claimed until the new run completes and its audit is reviewed.
 
 ## Data and privacy
 
