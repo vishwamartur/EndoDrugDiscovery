@@ -3,6 +3,7 @@ name: Retrieve and QC ovarian GEO data
 on:
   push:
     paths:
+      - '.github/workflows/ovarian-data.yml'
       - 'metadata/trigger_ovarian_data_pipeline.txt'
       - 'metadata/trigger_ovarian_qc_pipeline.txt'
       - 'metadata/trigger_ovarian_qc_pipeline_v2.txt'
