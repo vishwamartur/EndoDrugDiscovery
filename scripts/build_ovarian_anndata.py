@@ -25,7 +25,11 @@ def make_h5ad_compatible(adata):
     adata.var.index = pd.Index(adata.var.index.astype(str).tolist(), dtype=object)
     for frame in (adata.obs, adata.var):
         for column in frame.columns:
-            if isinstance(frame[column].dtype, pd.StringDtype):
+            dtype = frame[column].dtype
+            # Concatenating per-sample AnnData objects can produce categoricals
+            # whose category index itself uses pandas StringDtype. AnnData's
+            # HDF5 writer rejects that extension-backed category representation.
+            if isinstance(dtype, (pd.StringDtype, pd.CategoricalDtype)):
                 frame[column] = frame[column].astype(object)
     return adata
 
