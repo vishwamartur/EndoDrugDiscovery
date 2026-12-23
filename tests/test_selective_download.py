@@ -2,9 +2,24 @@ import tempfile, tarfile, unittest
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from download_gse213216_ovarian import safe_extract_matrix
+from download_gse213216_ovarian import safe_extract_matrix, sample_metadata, NS
+import xml.etree.ElementTree as ET
 
 class FilteredMatrixTests(unittest.TestCase):
+    def test_parses_singular_miniml_characteristic_and_archive(self):
+        xml = """<Sample xmlns="http://www.ncbi.nlm.nih.gov/geo/info/MINiML" iid="GSM6574509">
+          <Source>Endometrioma, scRNAseq</Source>
+          <Sample-Characteristics>
+            <Characteristic tag="tissue">Endometrioma</Characteristic>
+          </Sample-Characteristics>
+          <Supplementary-Data type="file">ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM657nnn/GSM6574509/suppl/GSM6574509_sample1.tar.gz</Supplementary-Data>
+        </Sample>"""
+        sample = ET.fromstring(xml)
+        parsed = sample_metadata(sample)
+        self.assertEqual(parsed["tissue"], "Endometrioma")
+        self.assertEqual(len(parsed["urls"]), 1)
+        self.assertTrue(parsed["urls"][0].endswith(".tar.gz"))
+
     def test_filtered_h5_preferred_over_raw_h5(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); archive=root/"x.tar.gz"; files=[]
