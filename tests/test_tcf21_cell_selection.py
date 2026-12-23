@@ -33,7 +33,7 @@ class TCF21CellSelectionTests(unittest.TestCase):
             "major_class": ["Endometrioma", "Ovary"],
             "cell_type": ["fib-TCF21", "Perivascular"],
         })
-        keep = select_stromal_ovarian_cells(obs, r"(fib-TCF21|perivascular)")
+        keep = select_stromal_ovarian_cells(obs, r"(?:fib-TCF21|perivascular)")
         self.assertEqual(keep.tolist(), [True, True])
 
 
