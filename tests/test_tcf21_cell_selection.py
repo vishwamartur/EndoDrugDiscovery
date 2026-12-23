@@ -25,7 +25,7 @@ class TCF21CellSelectionTests(unittest.TestCase):
         self.assertEqual(keep.tolist(), [True, True, False, False, False, False])
 
     def test_missing_annotation_columns_fail_closed(self):
-        with self.assertRaisesRegex(ValueError, "Missing required obs columns"):
+        with self.assertRaisesRegex(ValueError, "Missing required annotation columns"):
             select_stromal_ovarian_cells(pd.DataFrame({"major_class": ["Ovary"]}))
 
     def test_custom_pattern_is_respected(self):
