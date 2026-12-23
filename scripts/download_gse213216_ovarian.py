@@ -116,21 +116,21 @@ def safe_extract_matrix(archive: Path, outdir: Path) -> list[Path]:
 
 
 def sample_metadata(sample) -> dict:
-    """Read GEO MINiML Sample metadata across the singular/plural tag variants."""
+    """Read GEO MINiML metadata, tolerating tag punctuation and plural wrappers."""
     characteristics = {}
-    for tag_name in ("Characteristic", "Characteristics"):
-        for item in sample.findall(f".//g:{tag_name}", NS):
-            key = item.attrib.get("tag", "").strip().lower()
-            if key:
-                characteristics[key] = node_text(item)
+    for item in sample.iter():
+        local_name = item.tag.rsplit("}", 1)[-1].lower()
+        if local_name not in {"characteristic", "characteristics"}:
+            continue
+        raw_tag = item.attrib.get("tag", "").strip().lower()
+        key = raw_tag.rstrip(":").strip()
+        if key:
+            characteristics[key] = node_text(item)
     source = node_text(sample.find(".//g:Source", NS))
     tissue = characteristics.get("tissue", "").strip()
     if not tissue:
-        # Some MINiML exports omit the characteristic but retain Source.
-        # Use only a known tissue token; never silently infer from the manifest.
         source_token = source.split(",")[0].strip()
-        known = {"endometrioma", "ovary"}
-        if source_token.casefold() in known:
+        if source_token.casefold() in {"endometrioma", "ovary"}:
             tissue = source_token
     supplementary = [
         node_text(item)
@@ -141,7 +141,22 @@ def sample_metadata(sample) -> dict:
         url for url in supplementary
         if ".tar.gz" in url.lower() or ".tgz" in url.lower()
     ]
-    return {"tissue": tissue, "urls": urls}
+    return {"tissue": tissue, "source": source, "urls": urls}
+
+
+def tissue_matches(sample: dict, row: dict) -> bool:
+    """Harmonize GEO's generic lesion label only when manifest anatomy is ovarian cyst."""
+    expected = row["major_class"].strip().casefold()
+    tissue = sample.get("tissue", "").strip().casefold()
+    source = sample.get("source", "").split(",")[0].strip().casefold()
+    if expected == "ovary":
+        return tissue == "ovary" or tissue.startswith("ovary (") or source == "ovary"
+    if expected == "endometrioma":
+        if tissue == "endometrioma" or source == "endometrioma":
+            return True
+        anatomy = row.get("anatomic_annotation", "").casefold()
+        return tissue == "endometriosis" and "ovarian cyst" in anatomy
+    return False
 
 
 def main() -> None:
@@ -172,7 +187,7 @@ def main() -> None:
         sample = geo.get(gsm)
         if sample is None:
             urls, status = [], "missing_from_MINiML"
-        elif sample["tissue"].casefold() != row["major_class"].strip().casefold():
+        elif not tissue_matches(sample, row):
             urls, status = [], "metadata_mismatch"
         elif not sample["urls"]:
             urls, status = [], "no_processed_supplementary_archive"
@@ -185,6 +200,7 @@ def main() -> None:
             "sample_id": row["sample_id"],
             "major_class": row["major_class"],
             "geo_tissue": sample["tissue"] if sample else "",
+            "geo_source": sample["source"] if sample else "",
             "download_url": urls[0] if urls else "",
             "status": status,
             "matrix_files": "",
@@ -203,7 +219,7 @@ def main() -> None:
             record["status"] = "matrix_ready"
 
         records.append(record)
-        print(f"{gsm}: {record['status']}", flush=True)
+        print(f"{gsm}: {record['status']} (GEO tissue={record['geo_tissue']!r}, source={record['geo_source']!r})", flush=True)
 
     args.outdir.mkdir(parents=True, exist_ok=True)
     report = args.outdir / "sample_download_audit.csv"
