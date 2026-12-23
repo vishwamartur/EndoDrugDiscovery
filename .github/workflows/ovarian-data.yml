@@ -1,6 +1,9 @@
 name: Retrieve and QC ovarian GEO data
 
 on:
+  push:
+    paths:
+      - 'metadata/trigger_ovarian_data_pipeline.txt'
   workflow_dispatch:
     inputs:
       run_qc:
