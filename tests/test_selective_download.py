@@ -1,11 +1,23 @@
-import tempfile, tarfile, unittest
+import io, tempfile, tarfile, unittest, urllib.error
+from unittest import mock
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from download_gse213216_ovarian import safe_extract_matrix, sample_metadata, NS
+from download_gse213216_ovarian import safe_extract_matrix, sample_metadata, fetch, NS
 import xml.etree.ElementTree as ET
 
 class FilteredMatrixTests(unittest.TestCase):
+    def test_fetch_retries_transient_502(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            destination = Path(tmp) / "metadata.xml"
+            transient = urllib.error.HTTPError("https://example.org", 502, "Bad Gateway", {}, None)
+            with mock.patch("download_gse213216_ovarian.urllib.request.urlopen",
+                            side_effect=[transient, io.BytesIO(b"<ok/>")]) as opened, \
+                 mock.patch("download_gse213216_ovarian.time.sleep"):
+                fetch("https://example.org", destination)
+            self.assertEqual(opened.call_count, 2)
+            self.assertEqual(destination.read_bytes(), b"<ok/>")
+
     def test_parses_singular_miniml_characteristic_and_archive(self):
         xml = """<Sample xmlns="http://www.ncbi.nlm.nih.gov/geo/info/MINiML" iid="GSM6574509">
           <Source>Endometrioma, scRNAseq</Source>
