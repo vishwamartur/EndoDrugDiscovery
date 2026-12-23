@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+from html.parser import HTMLParser
 import shutil
 import tarfile
 import time
@@ -12,7 +13,7 @@ import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, urljoin, urlparse
 
 GEO = "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE213216&targ=self&form=xml&view=full"
 NS = {"g": "http://www.ncbi.nlm.nih.gov/geo/info/MINiML"}
@@ -205,6 +206,41 @@ def resolve_sample_supplementary_urls(gsm: str, values: list[str]) -> list[str]:
     return resolved
 
 
+class _HrefCollector(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.hrefs = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag.casefold() == "a":
+            href = dict(attrs).get("href", "")
+            if href:
+                self.hrefs.append(href)
+
+
+def fetch_geo_supplementary_urls(gsm: str) -> list[str]:
+    """Discover actual processed archives from the official per-GSM GEO FTP listing."""
+    prefix = gsm[:-3] + "nnn"
+    base = f"https://ftp.ncbi.nlm.nih.gov/geo/samples/{prefix}/{gsm}/suppl/"
+    request = urllib.request.Request(
+        base, headers={"User-Agent": "EndoDrugDiscovery/0.1 research workflow"}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=45) as response:
+            payload = response.read().decode("utf-8", errors="replace")
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError):
+        return []
+    parser = _HrefCollector()
+    parser.feed(payload)
+    urls = []
+    for href in parser.hrefs:
+        url = urljoin(base, href)
+        name = Path(urlparse(url).path).name.casefold()
+        if name.endswith((".tar.gz", ".tgz")) and urlparse(url).netloc == "ftp.ncbi.nlm.nih.gov":
+            urls.append(url)
+    return sorted(set(urls))
+
+
 def fetch_soft_sample(gsm: str) -> dict:
     """Fetch a single GSM's official SOFT record when family MINiML parsing is empty."""
     url = (
@@ -292,6 +328,10 @@ def main() -> None:
             metadata_source = "MINiML"
 
         sample_urls = resolve_sample_supplementary_urls(gsm, sample.get("urls", []))
+        if not sample_urls:
+            sample_urls = fetch_geo_supplementary_urls(gsm)
+            if sample_urls:
+                metadata_source = "GEO_FTP_directory_fallback"
         if not sample.get("tissue") and not sample.get("source"):
             urls, status = [], "metadata_unavailable"
         elif not tissue_matches(sample, row):
