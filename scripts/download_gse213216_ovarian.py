@@ -97,6 +97,35 @@ def safe_extract_matrix(archive: Path, outdir: Path) -> list[Path]:
     return extracted
 
 
+def sample_metadata(sample) -> dict:
+    """Read GEO MINiML Sample metadata across the singular/plural tag variants."""
+    characteristics = {}
+    for tag_name in ("Characteristic", "Characteristics"):
+        for item in sample.findall(f".//g:{tag_name}", NS):
+            key = item.attrib.get("tag", "").strip().lower()
+            if key:
+                characteristics[key] = node_text(item)
+    source = node_text(sample.find(".//g:Source", NS))
+    tissue = characteristics.get("tissue", "").strip()
+    if not tissue:
+        # Some MINiML exports omit the characteristic but retain Source.
+        # Use only a known tissue token; never silently infer from the manifest.
+        source_token = source.split(",")[0].strip()
+        known = {"endometrioma", "ovary"}
+        if source_token.casefold() in known:
+            tissue = source_token
+    supplementary = [
+        node_text(item)
+        for item in sample.findall(".//g:Supplementary-Data", NS)
+        if node_text(item)
+    ]
+    urls = [
+        url for url in supplementary
+        if ".tar.gz" in url.lower() or ".tgz" in url.lower()
+    ]
+    return {"tissue": tissue, "urls": urls}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=Path("metadata/GSE213216_sample_manifest.csv"))
@@ -113,21 +142,7 @@ def main() -> None:
     geo = {}
     for sample in root.findall(".//g:Sample", NS):
         gsm = sample.attrib.get("iid", "")
-        characteristics = {
-            item.attrib.get("tag", "").strip().lower(): node_text(item)
-            for item in sample.findall(".//g:Characteristics", NS)
-        }
-        source = node_text(sample.find(".//g:Source", NS))
-        tissue = characteristics.get("tissue", source.split(",")[0]).strip()
-        supplementary = [
-            node_text(item)
-            for item in sample.findall("g:Supplementary-Data", NS)
-            if node_text(item)
-        ]
-        geo[gsm] = {
-            "tissue": tissue,
-            "urls": [url for url in supplementary if ".tar.gz" in url.lower() or ".tgz" in url.lower()],
-        }
+        geo[gsm] = sample_metadata(sample)
 
     with args.manifest.open(newline="", encoding="utf-8") as handle:
         manifest = list(csv.DictReader(handle))
@@ -139,7 +154,7 @@ def main() -> None:
         sample = geo.get(gsm)
         if sample is None:
             urls, status = [], "missing_from_MINiML"
-        elif sample["tissue"] != row["major_class"]:
+        elif sample["tissue"].casefold() != row["major_class"].strip().casefold():
             urls, status = [], "metadata_mismatch"
         elif not sample["urls"]:
             urls, status = [], "no_processed_supplementary_archive"
