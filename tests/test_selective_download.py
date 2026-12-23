@@ -48,6 +48,21 @@ class FilteredMatrixTests(unittest.TestCase):
         self.assertEqual(len(parsed["urls"]), 1)
         self.assertTrue(parsed["urls"][0].endswith(".tar.gz"))
 
+
+    def test_parses_nested_channel_source_characteristics_and_archive(self):
+        xml = """<Sample xmlns="http://www.ncbi.nlm.nih.gov/geo/info/MINiML" iid="GSM6574509">
+          <Channel>
+            <Source>Endometrioma, scRNAseq</Source>
+            <Characteristics tag="tissue">Endometrioma</Characteristics>
+            <Supplementary-Data type="file">ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM657nnn/GSM6574509/suppl/GSM6574509_sample1.tar.gz</Supplementary-Data>
+          </Channel>
+        </Sample>"""
+        sample = ET.fromstring(xml)
+        parsed = sample_metadata(sample)
+        self.assertEqual(parsed["tissue"], "Endometrioma")
+        self.assertEqual(parsed["source"], "Endometrioma, scRNAseq")
+        self.assertEqual(len(parsed["urls"]), 1)
+
     def test_filtered_h5_preferred_over_raw_h5(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); archive=root/"x.tar.gz"; files=[]
