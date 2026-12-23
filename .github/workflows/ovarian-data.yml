@@ -7,7 +7,10 @@ on:
       - 'metadata/trigger_ovarian_qc_pipeline.txt'
       - 'metadata/trigger_ovarian_qc_pipeline_v2.txt'
       - 'scripts/download_gse213216_ovarian.py'
+      - 'scripts/build_ovarian_anndata.py'
+      - 'scripts/qc_ovarian_anndata.py'
       - 'tests/test_selective_download.py'
+      - 'tests/test_anndata_compat.py'
   workflow_dispatch:
     inputs:
       run_qc:
