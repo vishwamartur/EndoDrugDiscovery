@@ -7,6 +7,8 @@ import csv
 import hashlib
 import shutil
 import tarfile
+import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -38,12 +40,28 @@ def fetch(url: str, destination: Path) -> None:
         url, headers={"User-Agent": "EndoDrugDiscovery/0.1 research workflow"}
     )
     partial = destination.with_suffix(destination.suffix + ".partial")
+    retryable_http = {408, 425, 429, 500, 502, 503, 504}
+    last_error = None
     try:
-        with urllib.request.urlopen(request, timeout=120) as response, partial.open("wb") as out:
-            shutil.copyfileobj(response, out, length=8 * 1024 * 1024)
-        if partial.stat().st_size == 0:
-            raise RuntimeError(f"Empty download: {url}")
-        partial.replace(destination)
+        for attempt in range(6):
+            try:
+                with urllib.request.urlopen(request, timeout=120) as response, partial.open("wb") as out:
+                    shutil.copyfileobj(response, out, length=8 * 1024 * 1024)
+                if partial.stat().st_size == 0:
+                    raise RuntimeError(f"Empty download: {url}")
+                partial.replace(destination)
+                return
+            except urllib.error.HTTPError as exc:
+                last_error = exc
+                if exc.code not in retryable_http or attempt == 5:
+                    raise
+            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                last_error = exc
+                if attempt == 5:
+                    raise
+            partial.unlink(missing_ok=True)
+            time.sleep(min(2 ** attempt, 30))
+        raise RuntimeError(f"Download failed after retries: {url}") from last_error
     finally:
         partial.unlink(missing_ok=True)
 
