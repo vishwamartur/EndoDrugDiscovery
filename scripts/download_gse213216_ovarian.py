@@ -151,6 +151,69 @@ def sample_metadata(sample) -> dict:
     return {"tissue": tissue, "source": source, "urls": urls}
 
 
+
+def parse_soft_sample(text: str) -> dict:
+    """Parse the official per-sample GEO SOFT text record as a MINiML fallback."""
+    source = ""
+    characteristics = []
+    urls = []
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if line.startswith("!Sample_source_name_ch1 ="):
+            source = line.split("=", 1)[1].strip()
+        elif line.startswith("!Sample_characteristics_ch1 ="):
+            characteristics.append(line.split("=", 1)[1].strip())
+        elif line.startswith("!Sample_supplementary_file ="):
+            value = line.split("=", 1)[1].strip()
+            if value:
+                urls.append(value)
+    tissue = ""
+    for item in characteristics:
+        key, separator, value = item.partition(":")
+        if separator and key.strip().casefold() == "tissue":
+            tissue = value.strip()
+            break
+    if not tissue:
+        first = source.split(",")[0].strip()
+        if first.casefold() in {"endometrioma", "ovary"}:
+            tissue = first
+    return {
+        "tissue": tissue,
+        "source": source,
+        "urls": [url for url in urls if ".tar.gz" in url.lower() or ".tgz" in url.lower()],
+    }
+
+
+def fetch_soft_sample(gsm: str) -> dict:
+    """Fetch a single GSM's official SOFT record when family MINiML parsing is empty."""
+    url = (
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?"
+        f"acc={gsm}&targ=self&form=text&view=full"
+    )
+    request = urllib.request.Request(
+        url, headers={"User-Agent": "EndoDrugDiscovery/0.1 research workflow"}
+    )
+    retryable_http = {408, 425, 429, 500, 502, 503, 504}
+    last_error = None
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                payload = response.read().decode("utf-8", errors="replace")
+            if "!Sample_" not in payload:
+                raise RuntimeError(f"Unexpected GEO SOFT response for {gsm}")
+            return parse_soft_sample(payload)
+        except urllib.error.HTTPError as exc:
+            last_error = exc
+            if exc.code not in retryable_http or attempt == 5:
+                raise
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_error = exc
+            if attempt == 5:
+                raise
+        time.sleep(min(2 ** attempt, 30))
+    raise RuntimeError(f"Could not retrieve SOFT metadata for {gsm}") from last_error
+
+
 def tissue_matches(sample: dict, row: dict) -> bool:
     """Harmonize GEO's generic lesion label only when manifest anatomy is ovarian cyst."""
     expected = row["major_class"].strip().casefold()
@@ -192,8 +255,17 @@ def main() -> None:
     for row in selected:
         gsm = row["geo_id"]
         sample = geo.get(gsm)
-        if sample is None:
-            urls, status = [], "missing_from_MINiML"
+        # The current family MINiML export may omit/reshape Channel fields. Fall
+        # back to the sample's canonical GEO SOFT record instead of silently
+        # marking every sample as a mismatch.
+        if sample is None or (not sample.get("tissue") and not sample.get("source")):
+            sample = fetch_soft_sample(gsm)
+            metadata_source = "GEO_SOFT_fallback"
+        else:
+            metadata_source = "MINiML"
+
+        if not sample.get("tissue") and not sample.get("source"):
+            urls, status = [], "metadata_unavailable"
         elif not tissue_matches(sample, row):
             urls, status = [], "metadata_mismatch"
         elif not sample["urls"]:
@@ -208,6 +280,7 @@ def main() -> None:
             "major_class": row["major_class"],
             "geo_tissue": sample["tissue"] if sample else "",
             "geo_source": sample["source"] if sample else "",
+            "metadata_source": metadata_source,
             "download_url": urls[0] if urls else "",
             "status": status,
             "matrix_files": "",
