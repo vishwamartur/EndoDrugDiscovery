@@ -5,6 +5,7 @@ on:
     paths:
       - 'metadata/trigger_ovarian_data_pipeline.txt'
       - 'metadata/trigger_ovarian_qc_pipeline.txt'
+      - 'metadata/trigger_ovarian_qc_pipeline_v2.txt'
       - 'scripts/download_gse213216_ovarian.py'
       - 'tests/test_selective_download.py'
   workflow_dispatch:
