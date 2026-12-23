@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'metadata/trigger_ovarian_data_pipeline.txt'
+      - 'metadata/trigger_ovarian_qc_pipeline.txt'
   workflow_dispatch:
     inputs:
       run_qc:
@@ -39,7 +40,7 @@ jobs:
       - name: Download selected ovarian matrices and write checksum audit
         run: python scripts/download_gse213216_ovarian.py
       - name: Build sparse AnnData object
-        if: inputs.run_qc
+        if: github.event_name == 'push' || inputs.run_qc
         run: python scripts/build_ovarian_anndata.py
       - name: Run per-sample QC
         if: inputs.run_qc
