@@ -10,14 +10,18 @@ from build_ovarian_anndata import make_h5ad_compatible
 
 class FakeAnnData:
     def __init__(self):
+        obs_index = pd.Index(["GSM1_A", "GSM2_B"], dtype="string")
+        var_index = pd.Index(["GENE1"], dtype="string")
         self.obs = pd.DataFrame(
-            {"geo_id": pd.Series(["GSM1", "GSM2"], dtype="string"),
-             "patient_id": pd.Series(["P1", "P2"], dtype="string")},
-            index=pd.Index(["GSM1_A", "GSM2_B"], dtype="string"),
+            {
+                "geo_id": pd.array(["GSM1", "GSM2"], dtype="string"),
+                "patient_id": pd.array(["P1", "P2"], dtype="string"),
+            },
+            index=obs_index,
         )
         self.var = pd.DataFrame(
-            {"feature_type": pd.Series(["Gene Expression"], dtype="string")},
-            index=pd.Index(["GENE1"], dtype="string"),
+            {"feature_type": pd.array(["Gene Expression"], dtype="string")},
+            index=var_index,
         )
 
 
