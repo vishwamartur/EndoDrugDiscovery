@@ -14,7 +14,8 @@
 | Selective ovarian GEO retrieval | Implemented; metadata and supplementary-file fallback fixes committed; rerun in progress | GEO MINiML omitted per-sample archive links even when tissue metadata existed; SOFT fallback now runs when archive metadata is missing and resolves filenames through the official GSM supplementary directory; no matrix result is claimed until the rerun completes |
 | Donor-aware analysis plan | Implemented as reproducible workflow | Requires cell QC and reviewed cell-type annotation |
 | Differential expression / pseudobulk | Pipeline implemented; **not run** | Awaiting successful matrix retrieval, QC and reviewed cell-type labels; no biological result claimed |
-| Target/compound evidence product | Initial blueprint and claim-level evidence ledger implemented | Evidence levels are descriptive, not additive scores; no candidate is promoted without target engagement, selectivity and reproductive-safety evidence |
+| Target/compound evidence product | Blueprint, claim-level target ledger, compound ledger and rule-based compound gates implemented | No additive score; explicit reproductive-safety, target-fit and disease-evidence gates; no candidate is promoted without target engagement, selectivity and reproductive-safety evidence |
+| Compound evidence triage | Implemented as `scripts/prioritize_compounds.py` | Produces gated dispositions, not efficacy rankings; no hit or drug candidate is claimed |
 | Compound screening / docking | **Not run** | No hit or drug candidate is claimed |
 | Experimental / clinical validation | Not started | Requires independent laboratory and clinical work |
 
@@ -44,11 +45,13 @@ These are **research hypotheses**. RNA abundance does not establish protein acti
 
 ## Reproducibility
 
-Run the manifest checks from the repository root:
+Run the manifest and evidence checks from the repository root:
 
 ```bash
 python scripts/validate_manifest.py
 python -m unittest discover -s tests -v
+python scripts/validate_evidence_ledger.py
+python scripts/prioritize_compounds.py
 ```
 
 The checks validate manifest structure and expected group counts. Pseudobulk unit tests verify donor-level aggregation, minimum-cell filtering, and rejection of normalized non-integer matrices. They do not analyse biological expression data.
