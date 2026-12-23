@@ -279,9 +279,15 @@ def main() -> None:
         # The current family MINiML export may omit/reshape Channel fields. Fall
         # back to the sample's canonical GEO SOFT record instead of silently
         # marking every sample as a mismatch.
-        if sample is None or (not sample.get("tissue") and not sample.get("source")):
-            sample = fetch_soft_sample(gsm)
-            metadata_source = "GEO_SOFT_fallback"
+        if sample is None or (not sample.get("tissue") and not sample.get("source")) or not sample.get("urls"):
+            # MINiML may contain tissue labels but omit the sample-level supplementary filename.
+            # SOFT is therefore also required when archive metadata is missing.
+            soft_sample = fetch_soft_sample(gsm)
+            if soft_sample.get("tissue") or soft_sample.get("source") or soft_sample.get("urls"):
+                sample = soft_sample
+                metadata_source = "GEO_SOFT_fallback"
+            else:
+                metadata_source = "MINiML_incomplete_SOFT_empty"
         else:
             metadata_source = "MINiML"
 
