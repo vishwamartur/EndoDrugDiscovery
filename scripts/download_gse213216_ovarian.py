@@ -116,27 +116,34 @@ def safe_extract_matrix(archive: Path, outdir: Path) -> list[Path]:
 
 
 def sample_metadata(sample) -> dict:
-    """Read GEO MINiML metadata, tolerating tag punctuation and plural wrappers."""
+    """Read MINiML metadata using local element names across nested Channel layouts."""
     characteristics = {}
+    sources = []
+    supplementary = []
     for item in sample.iter():
-        local_name = item.tag.rsplit("}", 1)[-1].lower()
-        if local_name not in {"characteristic", "characteristics"}:
-            continue
+        local_name = item.tag.rsplit("}", 1)[-1].lower().replace("_", "-")
         raw_tag = item.attrib.get("tag", "").strip().lower()
         key = raw_tag.rstrip(":").strip()
+        # MINiML uses Characteristics elements (often nested inside Channel).
+        # Accept any tagged element to tolerate schema/export variants.
         if key:
             characteristics[key] = node_text(item)
-    source = node_text(sample.find(".//g:Source", NS))
+        if local_name in {"source", "source-name"}:
+            value = node_text(item)
+            if value:
+                sources.append(value)
+        if local_name in {"supplementary-data", "supplementary-file"}:
+            value = node_text(item)
+            if value:
+                supplementary.append(value)
+
+    source = sources[0] if sources else ""
     tissue = characteristics.get("tissue", "").strip()
     if not tissue:
         source_token = source.split(",")[0].strip()
         if source_token.casefold() in {"endometrioma", "ovary"}:
             tissue = source_token
-    supplementary = [
-        node_text(item)
-        for item in sample.findall(".//g:Supplementary-Data", NS)
-        if node_text(item)
-    ]
+
     urls = [
         url for url in supplementary
         if ".tar.gz" in url.lower() or ".tgz" in url.lower()
