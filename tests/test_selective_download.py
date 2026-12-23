@@ -3,10 +3,25 @@ from unittest import mock
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from download_gse213216_ovarian import safe_extract_matrix, sample_metadata, fetch, NS, tissue_matches
+from download_gse213216_ovarian import safe_extract_matrix, sample_metadata, fetch, NS, tissue_matches, parse_soft_sample
 import xml.etree.ElementTree as ET
 
 class FilteredMatrixTests(unittest.TestCase):
+
+    def test_parse_official_geo_soft_sample_fields(self):
+        soft = """^SAMPLE = GSM6574509
+!Sample_source_name_ch1 = Endometrioma, scRNAseq
+!Sample_characteristics_ch1 = patient id: 1
+!Sample_characteristics_ch1 = tissue: Endometrioma
+!Sample_characteristics_ch1 = anatomic location: Left ovary
+!Sample_supplementary_file = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM657nnn/GSM6574509/suppl/GSM6574509_sample1.tar.gz
+"""
+        parsed = parse_soft_sample(soft)
+        self.assertEqual(parsed["tissue"], "Endometrioma")
+        self.assertEqual(parsed["source"], "Endometrioma, scRNAseq")
+        self.assertEqual(len(parsed["urls"]), 1)
+
+
     def test_generic_endometriosis_label_matches_ovarian_cyst_manifest(self):
         sample = {"tissue": "Endometriosis", "source": "Endometriosis, scRNAseq"}
         row = {"major_class": "Endometrioma", "anatomic_annotation": "Ovarian cyst (L)"}
