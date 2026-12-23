@@ -24,7 +24,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: ovarian-data-${{ github.ref }}
+  # Isolate each run so a stale/hung download cannot block all future retries.
+  group: ovarian-data-${{ github.ref }}-${{ github.run_id }}
   cancel-in-progress: false
 
 jobs:
