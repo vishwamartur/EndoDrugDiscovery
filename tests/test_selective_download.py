@@ -3,10 +3,26 @@ from unittest import mock
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from download_gse213216_ovarian import safe_extract_matrix, sample_metadata, fetch, NS
+from download_gse213216_ovarian import safe_extract_matrix, sample_metadata, fetch, NS, tissue_matches
 import xml.etree.ElementTree as ET
 
 class FilteredMatrixTests(unittest.TestCase):
+    def test_generic_endometriosis_label_matches_ovarian_cyst_manifest(self):
+        sample = {"tissue": "Endometriosis", "source": "Endometriosis, scRNAseq"}
+        row = {"major_class": "Endometrioma", "anatomic_annotation": "Ovarian cyst (L)"}
+        self.assertTrue(tissue_matches(sample, row))
+
+    def test_generic_endometriosis_label_does_not_match_peritoneal_lesion(self):
+        sample = {"tissue": "Endometriosis", "source": "Endometriosis, scRNAseq"}
+        row = {"major_class": "Endometrioma", "anatomic_annotation": "Posterior cul de sac"}
+        self.assertFalse(tissue_matches(sample, row))
+
+    def test_ovary_laterality_suffix_is_accepted(self):
+        sample = {"tissue": "Ovary (L)", "source": "Ovary, scRNAseq"}
+        row = {"major_class": "Ovary", "anatomic_annotation": "Ovary (L)"}
+        self.assertTrue(tissue_matches(sample, row))
+
+
     def test_fetch_retries_transient_502(self):
         with tempfile.TemporaryDirectory() as tmp:
             destination = Path(tmp) / "metadata.xml"
