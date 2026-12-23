@@ -55,3 +55,27 @@ If the source object uses different observation-column names, set `--sample-col`
 - `edger/edger_pseudobulk_results.csv`: exploratory differential-expression results.
 
 No biological result is claimed until a real annotated object has been processed successfully.
+
+## Annotation source gate (important)
+
+The GEO supplementary 10x matrices downloaded by this repository contain expression counts and barcodes, but the current AnnData builder deliberately labels every cell `Unannotated`. Those matrices alone are **not** sufficient for stromal-state scoring or cell-type pseudobulk.
+
+Preferred annotation source: the study authors' processed atlas data, linked from the original paper and cited by a later study as a public Box share:
+- https://cedars.app.box.com/s/1ks3eyzlpjbrseefw3j4k7nx6p2ut02
+- Author analysis repository: https://github.com/lawrenson-lab/AtlasEndometriosis
+- Original study: Fonseca et al., *Nature Genetics* (2023), https://doi.org/10.1038/s41588-022-01254-1
+
+The author GitHub repository contains analysis notebooks and the patient/sample mapping, but its `files/` and `rds/` entries are symlinks to data directories outside that repository; do not assume a Seurat object is stored in GitHub. The public Box share is therefore the preferred route to obtain the processed object and its cell-level metadata.
+
+### Required annotation transfer checks
+
+Before creating `data/GSE213216_annotated.h5ad`:
+1. Preserve the author-provided cell labels and original barcode identifiers.
+2. Match cells to GEO sample IDs using exact barcode/sample provenance; do not join on barcode alone because barcodes repeat across libraries.
+3. Confirm every included cell maps to exactly one GEO sample and to the curated patient/tissue manifest.
+4. Compare per-sample cell counts and gene identifiers against the downloaded GEO matrices.
+5. Keep original author labels in a separate column (for example, `cell_type_author`); any project-level harmonized labels must be separately versioned and reviewed.
+6. Retain raw integer UMI counts in `layers['counts']`; normalized expression may be stored separately.
+7. Write an annotation audit with matched, unmatched, duplicate, and conflicting barcode counts. Stop if sample mapping is ambiguous.
+
+If the Box object cannot be obtained, use the raw matrices only for QC and exploratory clustering. Generate provisional marker-based labels for expert review, but do not feed provisional labels into the confirmatory pseudobulk or target-scoring workflows without a recorded review step.
