@@ -3,7 +3,7 @@ from unittest import mock
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from download_gse213216_ovarian import safe_extract_matrix, sample_metadata, fetch, NS, tissue_matches, parse_soft_sample
+from download_gse213216_ovarian import safe_extract_matrix, sample_metadata, fetch, NS, tissue_matches, parse_soft_sample, resolve_sample_supplementary_urls
 import xml.etree.ElementTree as ET
 
 class FilteredMatrixTests(unittest.TestCase):
@@ -14,13 +14,24 @@ class FilteredMatrixTests(unittest.TestCase):
 !Sample_characteristics_ch1 = patient id: 1
 !Sample_characteristics_ch1 = tissue: Endometrioma
 !Sample_characteristics_ch1 = anatomic location: Left ovary
-!Sample_supplementary_file = ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM657nnn/GSM6574509/suppl/GSM6574509_sample1.tar.gz
+!Sample_supplementary_file = GSM6574509_sample1.tar.gz
 """
         parsed = parse_soft_sample(soft)
         self.assertEqual(parsed["tissue"], "Endometrioma")
         self.assertEqual(parsed["source"], "Endometrioma, scRNAseq")
         self.assertEqual(len(parsed["urls"]), 1)
+        resolved = resolve_sample_supplementary_urls("GSM6574509", parsed["urls"])
+        self.assertEqual(
+            resolved,
+            ["https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6574nnn/GSM6574509/suppl/GSM6574509_sample1.tar.gz"],
+        )
 
+    def test_resolves_filename_and_preserves_absolute_geo_url(self):
+        filename = "GSM6574509_sample1.tar.gz"
+        absolute = "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6574nnn/GSM6574509/suppl/GSM6574509_sample1.tar.gz"
+        resolved = resolve_sample_supplementary_urls("GSM6574509", [filename, absolute, "none"])
+        self.assertEqual(len(resolved), 2)
+        self.assertTrue(all(url.startswith("https://") for url in resolved))
 
     def test_generic_endometriosis_label_matches_ovarian_cyst_manifest(self):
         sample = {"tissue": "Endometriosis", "source": "Endometriosis, scRNAseq"}
