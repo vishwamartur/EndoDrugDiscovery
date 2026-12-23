@@ -16,7 +16,7 @@ SIGNATURES = {
     "Core4_stromal_remodelling": ["TNXB", "SULF1", "PHLDB2", "FN1"],
 }
 
-def select_stromal_ovarian_cells(obs: pd.DataFrame, cell_type_pattern: str = r"(stromal|fibroblast|^fib[-_])") -> pd.Series:
+def select_stromal_ovarian_cells(obs: pd.DataFrame, cell_type_pattern: str = r"(?:stromal|fibroblast|^fib[-_])") -> pd.Series:
     """Select reviewed stromal/fibroblast cells from endometrioma or ovary samples."""
     required={"major_class","cell_type"}
     missing=required-set(obs.columns)
@@ -35,7 +35,7 @@ def main():
     p.add_argument("--output",type=Path,default=Path("results/stromal_program_patient_scores.csv"))
     p.add_argument("--min-cells",type=int,default=20)
     p.add_argument("--min-genes-per-signature",type=int,default=3)
-    p.add_argument("--cell-type-pattern",default=r"(stromal|fibroblast|^fib[-_])",help="Regex selecting reviewed stromal/fibroblast labels, including fib-TCF21 states")
+    p.add_argument("--cell-type-pattern",default=r"(?:stromal|fibroblast|^fib[-_])",help="Regex selecting reviewed stromal/fibroblast labels, including fib-TCF21 states")
     args=p.parse_args()
     if args.min_cells < 1: raise SystemExit("--min-cells must be positive")
     try:
