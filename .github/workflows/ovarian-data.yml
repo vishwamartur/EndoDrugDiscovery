@@ -5,6 +5,8 @@ on:
     paths:
       - 'metadata/trigger_ovarian_data_pipeline.txt'
       - 'metadata/trigger_ovarian_qc_pipeline.txt'
+      - 'scripts/download_gse213216_ovarian.py'
+      - 'tests/test_selective_download.py'
   workflow_dispatch:
     inputs:
       run_qc:
@@ -43,7 +45,7 @@ jobs:
         if: github.event_name == 'push' || inputs.run_qc
         run: python scripts/build_ovarian_anndata.py
       - name: Run per-sample QC
-        if: inputs.run_qc
+        if: github.event_name == 'push' || inputs.run_qc
         run: python scripts/qc_ovarian_anndata.py
       - name: Upload audit and processed outputs
         if: always()
