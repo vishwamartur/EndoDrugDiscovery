@@ -1,0 +1,2 @@
+One-time trigger for the manually configured ovarian GEO retrieval workflow.
+The workflow uploads the audit and optional QC outputs as a short-lived GitHub Actions artifact.
