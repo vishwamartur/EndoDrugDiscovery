@@ -16,6 +16,10 @@ class FakeAnnData:
             {
                 "geo_id": pd.array(["GSM1", "GSM2"], dtype="string"),
                 "patient_id": pd.array(["P1", "P2"], dtype="string"),
+                "sample_id": pd.Categorical(
+                    ["Sample1", "Sample2"],
+                    categories=pd.Index(["Sample1", "Sample2"], dtype="string"),
+                ),
             },
             index=obs_index,
         )
@@ -32,6 +36,8 @@ class AnnDataCompatibilityTests(unittest.TestCase):
         self.assertEqual(str(obj.var.index.dtype), "object")
         self.assertEqual(str(obj.obs["geo_id"].dtype), "object")
         self.assertEqual(str(obj.obs["patient_id"].dtype), "object")
+        self.assertEqual(str(obj.obs["sample_id"].dtype), "object")
+        self.assertEqual(obj.obs["sample_id"].tolist(), ["Sample1", "Sample2"])
         self.assertEqual(str(obj.var["feature_type"].dtype), "object")
         self.assertEqual(obj.obs["geo_id"].tolist(), ["GSM1", "GSM2"])
 
